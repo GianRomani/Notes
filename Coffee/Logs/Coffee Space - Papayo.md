@@ -1,0 +1,42 @@
+Created: 2026-12-06 12:10
+#coffee/bean #note
+
+**Coffee Space — Papayo** — Dial-in log and tasting notes for a Colombian Natural Papayo roasted medium-light by Coffee Space.
+
+## Bean & Roaster Profile
+
+- **Roaster:** [Coffee Space](https://www.coffeespace.ch/en/shop/papayo-271) (Switzerland)
+- **Coffee Name:** Papayo
+- **Origin & Region:** Colombia (Quindío — Finca El Origen, Bedoya family)
+- **Varietal:** Papayo *(Ethiopian landrace lineage)*
+- **Process:** Natural
+- **Roast Level:** Medium-Light
+- **Roast Date:** 2026-11-12
+- **Bag Notes:** Mango, pineapple, papaya, stone fruits, dulce de leche
+- **Context:** Home Brew
+- **Overall Rating:** *Dialing in*
+- **Best Method & Dialed-In Setting:** *In progress — La Marzocco Linea Mini R + Varia VS6*
+
+![[Attachments/Coffee/coffee_space_papayo.jpg]]
+
+---
+
+## Dial-In & Brewing Trials
+
+### Trial 1 — 2026-12-06 (Espresso — La Marzocco Linea Mini R + Varia VS6)
+- **Method:** Espresso (La Marzocco Linea Mini R — 17g basket, pre-infusion ON, default 9 bar)
+- **Grinder & Setting:** Varia VS6 — grind size **1.3**
+- **Parameters:** 17.0g dose $\rightarrow$ 40.0g yield (~1:2.35) | Temp: 94°C | Time: 0:35
+- **Extraction Check:** Under-extracted / micro-channeling (ground too fine for a medium-light Natural, slowing flow to 35s)
+- **Tasting Notes:** Too acidic/sour with very little flavor coming through. (Roast date is `2026-11-12`, so well-rested — sourness is extraction-driven rather than excess CO₂.)
+- **Next Time / Improvements:** Grind **coarser** (**1.5–1.6** on Varia VS6) and pull a **longer yield** (**45–50g out** in **24–28s**, ~1:2.7–1:2.9) to prevent fines-choking/micro-channeling and bring out the balancing sweetness (*dulce de leche*, mango, papaya). Optionally test **95°C** or a faster turbo-style shot (**1.7–1.8**, 17g $\rightarrow$ ~50g in 18–22s).
+
+---
+
+## See Also
+- [[Coffee Dashboard]]
+- [[Coffee/Theory/Espresso Extraction & Dialing In|Espresso Extraction & Dialing In]]
+- [[Coffee/Theory/Flavours & Sensory|Flavours & Sensory]]
+
+#### Tags
+#coffee #coffee_log #colombia #papayo #natural #coffee_space #espresso #linea_mini #varia_vs6

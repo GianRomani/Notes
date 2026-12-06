@@ -29,8 +29,8 @@ Central hub for specialty coffee agronomy, roasting science, sensory analysis, b
 
 | Equipment | Role | Espresso | AeroPress | V60 (Conical) | Origami (Wave / Conical) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **La Marzocco Linea Mini R** | Espresso Machine *(arriving soon)* | 58mm / 9 bar / PID | — | — | — |
-| **Varia VS6** | Single-Dose Grinder (Variable RPM) | 1.5–2.5 (900–1400 RPM) | 6.0–8.0 (600–1000 RPM) | 6.5–8.5 (600–900 RPM) | 6.5–8.5 (600–900 RPM) |
+| **La Marzocco Linea Mini R** | Espresso Machine | 58mm / 9 bar / PID + Pre-infusion | — | — | — |
+| **Varia VS6** | Single-Dose Grinder (Variable RPM) | 1.2–2.5 (900–1400 RPM) | 6.0–8.0 (600–1000 RPM) | 6.5–8.5 (600–900 RPM) | 6.5–8.5 (600–900 RPM) |
 | **Timemore Chestnut C3S Pro** | Hand Grinder | 7–9 clicks | 11–13 clicks | 13–15 clicks | 14–16 clicks |
 | **Sage Built-in Grinder** | Conical Grinder | Step 8–14 | — | — | — |
 | **Temperature (Kettle / PID)** | Thermal Control | 91°C–95°C | 90°C–98°C | 92°C–98°C | 92°C–95°C |
@@ -53,7 +53,8 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| 2026-12-01 | Adaura Catuai | MAME Specialty Coffee | Panama / Catuai (Espresso — Purple) | Sage + Varia VS6 (2, 900 RPM) | 8.5 / 10 | [[Logs/MAME - Adaura Catuai\|Adaura Catuai]] |
+| 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R + VS6 *(dialing in)* | TBD | [[Logs/Coffee Space - Papayo\|Papayo]] |
+| 2026-12-01 | Adaura Catuai | MAME Specialty Coffee | Panama / Catuai (Espresso — Purple) | Linea Mini R (17g, 94°C) + VS6 (1.3, 44g/24s) | 8.5 / 10 | [[Logs/MAME - Adaura Catuai\|Adaura Catuai]] |
 | 2026-11-21 | Bar Takeover (Spro + Milky) | Rose × Commercial (Matt Winton) | Panama / Colombia (Competition) | Café Tasting | 9 & 10 / 10 | [[Logs/Rose x Commercial - Bar Takeover (Matt Winton)\|Rose × Commercial]] |
 | 2026-11-21 | The Fermentation Project (4×2) | Zeff Coffee + Friend's Roaster | Same-lot 4-process experiment | Home Cupping (Favs: #2 & #3) | Cupping | [[Logs/The Fermentation Project - Home Cupping\|Fermentation Project]] |
 | 2026-11-21 | Quebraditas | Jack LeFleur | Colombia / Orange Bourbon | Sage (2) & Festival Pour Over | 8.5 / 10 | [[Logs/Jack LeFleur - Quebraditas\|Quebraditas]] |
