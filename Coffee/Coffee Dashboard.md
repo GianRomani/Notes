@@ -38,6 +38,7 @@ Central hub for specialty coffee agronomy, roasting science, sensory analysis, b
 ---
 
 ## Recipes
+- [[Recipes/Linea Mini R Espresso Base|Linea Mini R + Varia VS6 Espresso Guide]]
 - [[Recipes/Sage Espresso Base|Sage Espresso Base Recipe]]
 - [[Recipes/Hoffmann V60|Hoffmann V60 Technique]]
 - [[Recipes/Origami Pour Over|Origami Pour Over Recipe]]
