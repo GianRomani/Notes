@@ -53,7 +53,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R + VS6 *(dialing in)* | TBD | [[Logs/Coffee Space - Papayo\|Papayo]] |
+| 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R (17g + puck screen, 91°C) + VS6 (1.6, 800–900 RPM, 51g/29s) | 7+ / 10 | [[Logs/Coffee Space - Papayo\|Papayo]] |
 | 2026-12-01 | Adaura Catuai | MAME Specialty Coffee | Panama / Catuai (Espresso — Purple) | Linea Mini R (17g, 94°C) + VS6 (1.3, 44g/24s) | 8.5 / 10 | [[Logs/MAME - Adaura Catuai\|Adaura Catuai]] |
 | 2026-11-21 | Bar Takeover (Spro + Milky) | Rose × Commercial (Matt Winton) | Panama / Colombia (Competition) | Café Tasting | 9 & 10 / 10 | [[Logs/Rose x Commercial - Bar Takeover (Matt Winton)\|Rose × Commercial]] |
 | 2026-11-21 | The Fermentation Project (4×2) | Zeff Coffee + Friend's Roaster | Same-lot 4-process experiment | Home Cupping (Favs: #2 & #3) | Cupping | [[Logs/The Fermentation Project - Home Cupping\|Fermentation Project]] |
