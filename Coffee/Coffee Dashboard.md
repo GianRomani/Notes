@@ -54,6 +54,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-08 | Macaron | DAK Coffee Roasters | Colombia / Red Bourbon (Adv. Anaerobic Natural — Filter) | Origami & Linea Mini R *(dialing in)* | TBD | [[Logs/DAK - Macaron\|Macaron]] |
 | 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R (17g + puck screen, 91°C) + VS6 (1.6, 800–900 RPM, 51g/29s) | 7+ / 10 | [[Logs/Coffee Space - Papayo\|Papayo]] |
 | 2026-12-01 | Adaura Catuai | MAME Specialty Coffee | Panama / Catuai (Espresso — Purple) | Linea Mini R (17g, 94°C) + VS6 (1.3, 44g/24s) | 8.5 / 10 | [[Logs/MAME - Adaura Catuai\|Adaura Catuai]] |
 | 2026-11-21 | Bar Takeover (Spro + Milky) | Rose × Commercial (Matt Winton) | Panama / Colombia (Competition) | Café Tasting | 9 & 10 / 10 | [[Logs/Rose x Commercial - Bar Takeover (Matt Winton)\|Rose × Commercial]] |
