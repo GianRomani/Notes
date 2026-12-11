@@ -32,6 +32,14 @@ Created: 2026-12-08 09:00
 - **Next Time / Improvements:** Retry to confirm exact temperature (**94°C** vs. **91°C**), and try via AeroPress at the office.
 - **Trial Rating:** 9 / 10
 
+### Trial 2 — 2026-12-11 (AeroPress — Office)
+- **Method:** AeroPress (Office) — [[Coffee/Recipes/AeroPress|AeroPress Technique]]
+- **Grinder & Setting:** Timemore Chestnut C3S Pro — **13 clicks**
+- **Parameters:** 15.0g dose $\rightarrow$ 240.0g water (1:16) | Temp: Uncontrolled *(office kettle — likely a bit cool)* | Protocol: 30s stir, 1:00 steep, ~30s press (~2:00 total)
+- **Tasting Notes:** Really good cup (**8- / 10**). Slightly held back by water temperature (felt a bit cool) and could use a touch more body.
+- **Next Time / Improvements:** Pour hotter (just ~30–45s off boil at the office), grind **1–2 clicks finer (11–12 clicks)** on the C3S Pro, and optionally steep 30s longer (1:30) for extra body and sweetness.
+- **Trial Rating:** 8- / 10
+
 ---
 
 ## See Also
