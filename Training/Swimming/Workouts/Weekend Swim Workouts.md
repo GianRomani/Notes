@@ -5,6 +5,48 @@ Collection of structured 75–80 minute (3.5–4.1 km) 25m-pool weekend swimming
 
 ---
 
+## 2026-12-12 — Breaststroke Focus + Freestyle Threshold (3,600m)
+
+> **Block:** Pre-Christmas Stroke Rotation — Week 2 of 3 (Backstroke → Breaststroke → Butterfly)
+> **Pool:** 25m (SCM) | **Target Time:** ~75–80 min | **Equipment:** Pull buoy (optional, no paddles)
+
+### Warm-Up — 700m (~14 min)
+
+- `300` Mix (50m Free / 50m Breast × 3) easy — smooth glide and long streamlines
+- `4 × 50` Breaststroke Drills (25m Drill / 25m Normal) — rest 20–25"
+  - `#1`: **Scull-to-Shoot (Front Scull)** → Normal
+  - `#2`: **Breaststroke Pull with Flutter Kick** → Normal
+  - `#3`: **2-Kick-1-Pull** → Normal
+  - `#4`: **3-Second Glide** → Normal
+- `4 × 50` Freestyle easy-moderate — rest 20–25" (bilateral breathing, smooth catch)
+
+### Breaststroke Pre-Set — 800m (~20 min)
+
+- `4 × 50` Breaststroke Kick — rest 20–25" (streamlined on front or back; narrow knees, crisp foot turn-out & ankle snap, hold the glide)
+- `4 × 100` Breaststroke — rest 30" (EN1–EN2; full underwater pullout off every wall, count strokes per 25m and keep it steady)
+- `4 × 50` Breaststroke Descend 1→4 @ 1'20" _(or 25–30" rest)_ (easy → moderate → threshold → crisp fast without shortening stroke)
+
+### Main Set (Freestyle Threshold) — 1,400m (~26 min)
+
+**2 Rounds** _(1:30–2:00 rest between rounds)_:
+
+- `1 × 200` Freestyle Pull (buoy only) @ EN1–EN2 — clean high-elbow catch _(rest 30–35")_
+- `2 × 150` Freestyle @ CSS / Threshold — even splits, tight flip turns _(rest 30–35")_
+- `2 × 100` Freestyle Descend 1→2 (`#1` CSS, `#2` strong EN3) @ 1'55"–2'00" _(or 25–30" rest)_
+
+### Speed & Pullouts — 400m (~11 min)
+
+- `8 × 50` @ 1'20"
+  - **Odd (`#1, 3, 5, 7`):** 25m Fast Breaststroke (explosive underwater pullout + strong tempo) / 25m Easy Free
+  - **Even (`#2, 4, 6, 8`):** 50m Freestyle Race-Pace (hold stroke length)
+
+### Cool-Down — 300m (~7 min)
+
+- `200` Easy Backstroke / Double-Arm Backstroke (decompress shoulders and open hips after breaststroke)
+- `100` Easy Freestyle (slow exhale, low stroke count)
+
+---
+
 ## 2026-12-05 — Backstroke Focus + Freestyle Threshold (3,700m)
 
 > **Block:** Pre-Christmas Stroke Rotation — Week 1 of 3 (Backstroke → Breaststroke → Butterfly)
