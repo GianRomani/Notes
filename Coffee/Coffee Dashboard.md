@@ -30,7 +30,7 @@ Central hub for specialty coffee agronomy, roasting science, sensory analysis, b
 | Equipment | Role | Espresso | AeroPress | V60 (Conical) | Origami (Wave / Conical) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **La Marzocco Linea Mini R** | Espresso Machine | 58mm / 9 bar / PID + Pre-infusion | — | — | — |
-| **Varia VS6** | Single-Dose Grinder (Variable RPM) | 1.2–2.5 (900–1400 RPM) | 6.0–8.0 (600–1000 RPM) | 6.5–8.5 (600–900 RPM) | 6.5–8.5 (600–900 RPM) |
+| **Varia VS6** | Single-Dose Grinder (Variable RPM) | 1.1–2.5 (900–1400 RPM) | 6.0–8.0 (600–1000 RPM) | 6.5–8.5 (600–900 RPM) | 6.5–8.5 (600–900 RPM) |
 | **Timemore Chestnut C3S Pro** | Hand Grinder | 7–9 clicks | 11–13 clicks | 13–15 clicks | 14–16 clicks |
 | **Sage Built-in Grinder** | Conical Grinder | Step 8–14 | — | — | — |
 | **Temperature (Kettle / PID)** | Thermal Control | 91°C–95°C | 90°C–98°C | 92°C–98°C | 92°C–95°C |
@@ -54,7 +54,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| 2026-12-08 | Macaron | DAK Coffee Roasters | Colombia / Red Bourbon (Adv. Anaerobic Natural — Filter) | Origami & Linea Mini R *(dialing in)* | TBD | [[Logs/DAK - Macaron\|Macaron]] |
+| 2026-12-08 | Macaron | DAK Coffee Roasters | Colombia / Red Bourbon (Adv. Anaerobic Natural — Filter) | Linea Mini R (17g + screen, 94°C?) + VS6 (1.1, 1000 RPM, 42–46g/25–27s) | 9 / 10 | [[Logs/DAK - Macaron\|Macaron]] |
 | 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R (17g + puck screen, 91°C) + VS6 (1.6, 800–900 RPM, 51g/29s) | 7+ / 10 | [[Logs/Coffee Space - Papayo\|Papayo]] |
 | 2026-12-01 | Adaura Catuai | MAME Specialty Coffee | Panama / Catuai (Espresso — Purple) | Linea Mini R (17g, 94°C) + VS6 (1.3, 44g/24s) | 8.5 / 10 | [[Logs/MAME - Adaura Catuai\|Adaura Catuai]] |
 | 2026-11-21 | Bar Takeover (Spro + Milky) | Rose × Commercial (Matt Winton) | Panama / Colombia (Competition) | Café Tasting | 9 & 10 / 10 | [[Logs/Rose x Commercial - Bar Takeover (Matt Winton)\|Rose × Commercial]] |
@@ -74,7 +74,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 | 2026-11-21 | Chiroso Las Flores | Humble Tigers | Colombia / Natural | Café Tasting (Australia) | 6.5 / 10 | [[Logs/Humble Tigers - Chiroso Las Flores\|Chiroso Las Flores]] |
 | 2026-11-21 | Ethiopia Niguse Gemeda Silinga | LiLo Coffee Roasters | Ethiopia / Natural | Café (Osaka) & Sage (6) | 6 / 10 | [[Logs/LiLo Coffee Roasters - Ethiopia Niguse Gemeda Silinga\|Niguse Gemeda]] |
 | 2026-11-21 | Kenya Kangocho Natural | LiLo Coffee Kissa | Kenya / Natural | Café (Osaka) & Sage (6) | 6 / 10 | [[Logs/LiLo Coffee Kissa - Kenya Kangocho Natural\|Kenya Kangocho]] |
-| 2026-11-21 | Sabaean Arabica | Leef Roaster | Arabica (Dark / Italian-style) | Sage (7–8) | 5 / 10 | [[Logs/Sabaean - Arabica Coffee\|Sabaean]] |
+| 2026-11-21 | Sabaean Arabica | Leef Roaster | Arabica (Dark / Italian-style) | Linea Mini R (94°C) + VS6 (1.7, 900 RPM, 18→45g) | 5.5 / 10 | [[Logs/Sabaean - Arabica Coffee\|Sabaean]] |
 | 2026-09-19 | Hazel Nuts | DAK Coffee Roasters | Honduras / Natural (Espresso) | Sage (2) & AeroPress (C3S 7–9) | 8 / 10 | [[Logs/DAK - Hazel Nuts\|Hazel Nuts]] |
 | 2026-09-19 | Apricotini | DAK Coffee Roasters | Ethiopia / Red Honey (Filter) | V60 | 7.5 / 10 | [[Logs/DAK - Apricotini\|Apricotini]] |
 | 2026-07-12 | Bacano | Coffee Architects | Colombia / Mango Extended Ferm. | Sage (2–3), Origami (10–15), Mont Blanc | 9 / 10 | [[Logs/Coffee Architects - Bacano\|Bacano]] |

@@ -14,8 +14,8 @@ Created: 2026-12-08 09:00
 - **Roast Level:** Light (Filter Roast)
 - **Bag Notes:** Raspberry, Strawberry Jam, Buttercream
 - **Context:** Home Brew
-- **Overall Rating:** *Dialing in*
-- **Best Method & Dialed-In Setting:** *In progress — Origami Pour Over & Linea Mini R Espresso*
+- **Overall Rating:** ⭐ 9 / 10
+- **Best Method & Dialed-In Setting:** La Marzocco Linea Mini R (17g basket + Big Bang puck screen, 94°C *— confirm vs. 91°C*, pre-brewing ON) + Varia VS6 (1.1, 1000 RPM → 42–46g in 25–27s)
 
 ![[Attachments/Coffee/dak_macaron.jpg]]
 
@@ -23,7 +23,14 @@ Created: 2026-12-08 09:00
 
 ## Dial-In & Brewing Trials
 
-*(Ready for Trial 1 — Origami Pour Over / Linea Mini R Espresso)*
+### Trial 1 — 2026-12-08 (Espresso — La Marzocco Linea Mini R + Varia VS6)
+- **Method:** Espresso (La Marzocco Linea Mini R — 17g basket + Big Bang puck screen, pre-brewing ON, default 9 bar)
+- **Grinder & Setting:** Varia VS6 — grind size **1.1**, **1000 RPM**
+- **Parameters:** 17.0g dose $\rightarrow$ 42.0–46.0g yield (~1:2.5–1:2.7) | Temp: 94°C *(possibly 91°C — retry to confirm)* | Time: 0:25–0:27
+- **Extraction Check:** Balanced
+- **Tasting Notes:** Amazing cup (**9 / 10**)!
+- **Next Time / Improvements:** Retry to confirm exact temperature (**94°C** vs. **91°C**), and try via AeroPress at the office.
+- **Trial Rating:** 9 / 10
 
 ---
 
