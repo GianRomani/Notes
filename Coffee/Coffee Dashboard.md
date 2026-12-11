@@ -54,6 +54,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-11 | Dream Logic | Sunrise Frequencies | Uganda / SL 28 (Washed) | Linea Mini R + VS6 *(dialing in)* | TBD | [[Logs/Sunrise Frequencies - Dream Logic\|Dream Logic]] |
 | 2026-12-08 | Macaron | DAK Coffee Roasters | Colombia / Red Bourbon (Adv. Anaerobic Natural — Filter) | Linea Mini R (17g + screen, 94°C?) + VS6 (1.1, 1000 RPM, 42–46g/25–27s) | 9 / 10 | [[Logs/DAK - Macaron\|Macaron]] |
 | 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R (17g + puck screen, 91°C) + VS6 (1.6, 800–900 RPM, 51g/29s) | 7+ / 10 | [[Logs/Coffee Space - Papayo\|Papayo]] |
 | 2026-12-01 | Adaura Catuai | MAME Specialty Coffee | Panama / Catuai (Espresso — Purple) | Linea Mini R (17g, 94°C) + VS6 (1.3, 44g/24s) | 8.5 / 10 | [[Logs/MAME - Adaura Catuai\|Adaura Catuai]] |
