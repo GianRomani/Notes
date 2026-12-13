@@ -5,6 +5,42 @@ Collection of structured 75–80 minute (3.5–4.1 km) 25m-pool weekend swimming
 
 ---
 
+## 2026-12-13 — Active Recovery, Technique & Bicycle Kick (2,300m)
+
+> **Session Type:** Active Recovery & Technique (EN1, RPE 4–5/10)
+> **Pool:** 25m (SCM) | **Target Time:** ~45–50 min | **Equipment:** Pull buoy (optional)
+
+### Warm-Up — 500m (~10 min)
+
+- `300` Easy Choice (100m Free / 100m Back / 100m Free) — relaxed breathing, long streamlines
+- `4 × 50` (25m Front Scull / 25m Easy Free) — rest 20–25"
+
+### Freestyle Technique — 600m (~13 min)
+
+- `6 × 50` (25m Drill / 25m Smooth Free) — rest 20–25"
+  - `#1–2`: **Fingertip Drag** (high, relaxed elbow recovery)
+  - `#3–4`: **Forearm Catch** (Early Vertical Forearm)
+  - `#5–6`: **Catch-Up Drill** (long body line, patient front entry)
+- `3 × 100` Freestyle Pull (buoy only, easy EN1) — rest 25–30" (bilateral breathing, smooth catch, low stroke count)
+
+### Bicycle Kick & Balance — 400m (~10 min)
+
+- `4 × 50` (25m Bicycle Kick / 25m Easy Free or Back) — rest 25–30"
+  - _Deep-end option:_ `4 × (30" vertical bicycle kick + 50m easy Free/Back)`
+- `4 × 50` Easy Streamline Kick (on back or front, boardless) — rest 20–25"
+
+### Stroke Efficiency (EN1) — 600m (~12 min)
+
+- `6 × 100` Easy-Moderate EN1 — rest 25–30"
+  - **Odd (`#1, 3, 5`):** Freestyle — focus on Distance Per Stroke (DPS), holding a low, steady stroke count per 25m
+  - **Even (`#2, 4, 6`):** Backstroke or 50m Back / 50m Free — smooth rotation, relaxed shoulders
+
+### Cool-Down — 200m (~5 min)
+
+- `200` Very easy Backstroke / Double-Arm Backstroke / Choice (slow exhale, shoulder and hip decompression)
+
+---
+
 ## 2026-12-12 — Breaststroke Focus + Freestyle Threshold (3,600m)
 
 > **Block:** Pre-Christmas Stroke Rotation — Week 2 of 3 (Backstroke → Breaststroke → Butterfly)
