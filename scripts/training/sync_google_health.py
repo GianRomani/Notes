@@ -23,26 +23,35 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
-GOOGLE_HEALTH_EXERCISE_URL = (
-    "https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints"
+GOOGLE_HEALTH_BASE_URL = "https://health.googleapis.com/v4/users/me/dataTypes"
+GOOGLE_HEALTH_EXERCISE_URL = f"{GOOGLE_HEALTH_BASE_URL}/exercise/dataPoints"
+GOOGLE_HEALTH_HR_ROLLUP_URL = f"{GOOGLE_HEALTH_BASE_URL}/heart-rate/dataPoints:rollUp"
+GOOGLE_HEALTH_RHR_URL = f"{GOOGLE_HEALTH_BASE_URL}/daily-resting-heart-rate/dataPoints"
+GOOGLE_HEALTH_HRV_URL = (
+    f"{GOOGLE_HEALTH_BASE_URL}/daily-heart-rate-variability/dataPoints"
 )
+GOOGLE_HEALTH_SLEEP_URL = f"{GOOGLE_HEALTH_BASE_URL}/sleep/dataPoints"
 
 DEFAULT_CONFIG_DIR = Path.home() / ".config" / "google-health-sync"
 DEFAULT_REDIRECT_URI = "http://127.0.0.1:8765/callback"
 OAUTH_CALLBACK_TIMEOUT_SEC = 180
-DEFAULT_SCOPE = (
-    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly"
+DEFAULT_SCOPES = (
+    "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly",
+    "https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly",
+    "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
 )
+DEFAULT_SCOPE = " ".join(DEFAULT_SCOPES)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LOGS_DIR = REPO_ROOT / "Training" / "Logs"
+DEFAULT_READINESS_PATH = REPO_ROOT / ".notes" / "training" / "readiness.json"
 
 SWIM_KEYWORDS = ("swim",)
 GYM_KEYWORDS = (
@@ -83,6 +92,9 @@ class WorkoutActivity:
     avg_hr: int | None
     calories: int | None
     active_zone_minutes: int | None
+    max_hr: int | None = None
+    start_time_utc: str | None = None
+    end_time_utc: str | None = None
     pool_length_m: float | None = None
     total_swim_lengths: int | None = None
     avg_pace_sec_per_m: float | None = None
@@ -342,16 +354,16 @@ def _validate_iso_date(date_str: str) -> str:
         ) from exc
 
 
-def fetch_exercise_data_points(
+def _fetch_paginated_data_points(
     access_token: str,
-    after_date: str,
+    base_url: str,
+    filter_expr: str,
     page_size: int = 100,
+    allow_missing_scope: bool = False,
 ) -> list[dict[str, Any]]:
-    """Fetch exercise dataPoints from Google Health API v4 with pagination."""
-    validated_date = _validate_iso_date(after_date)
+    """Fetch paginated Google Health API v4 dataPoints for a given endpoint."""
     all_points: list[dict[str, Any]] = []
     page_token: str | None = None
-    filter_expr = f'exercise.interval.civil_start_time >= "{validated_date}T00:00:00"'
 
     while True:
         params: dict[str, str] = {
@@ -361,7 +373,7 @@ def fetch_exercise_data_points(
         if page_token:
             params["pageToken"] = page_token
 
-        url = f"{GOOGLE_HEALTH_EXERCISE_URL}?{urllib.parse.urlencode(params)}"
+        url = f"{base_url}?{urllib.parse.urlencode(params)}"
         request = urllib.request.Request(
             url,
             headers={"Authorization": f"Bearer {access_token}"},
@@ -371,6 +383,8 @@ def fetch_exercise_data_points(
                 payload: dict[str, Any] = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
+            if allow_missing_scope and exc.code == 403:
+                return []
             raise RuntimeError(
                 f"Google Health API request failed ({exc.code}): {body}"
             ) from exc
@@ -382,6 +396,71 @@ def fetch_exercise_data_points(
         page_token = str(next_token)
 
     return all_points
+
+
+def fetch_exercise_data_points(
+    access_token: str,
+    after_date: str,
+    page_size: int = 100,
+) -> list[dict[str, Any]]:
+    """Fetch exercise dataPoints from Google Health API v4 with pagination."""
+    validated_date = _validate_iso_date(after_date)
+    filter_expr = f'exercise.interval.civil_start_time >= "{validated_date}T00:00:00"'
+    return _fetch_paginated_data_points(
+        access_token=access_token,
+        base_url=GOOGLE_HEALTH_EXERCISE_URL,
+        filter_expr=filter_expr,
+        page_size=page_size,
+    )
+
+
+def fetch_workout_max_hr(
+    access_token: str,
+    start_time_utc: str | None,
+    end_time_utc: str | None,
+) -> int | None:
+    """Fetch Max HR for a workout interval via heart-rate:rollUp (graceful on 403)."""
+    if not start_time_utc or not end_time_utc:
+        return None
+    try:
+        start_dt = datetime.fromisoformat(start_time_utc.replace("Z", "+00:00"))
+        end_dt = datetime.fromisoformat(end_time_utc.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    span_sec = int(max(60.0, (end_dt - start_dt).total_seconds() + 60.0))
+    body = json.dumps(
+        {
+            "range": {"startTime": start_time_utc, "endTime": end_time_utc},
+            "windowSize": f"{span_sec}s",
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        GOOGLE_HEALTH_HR_ROLLUP_URL,
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload: dict[str, Any] = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 403:
+            return None
+        body_err = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"Google Health HR rollUp failed ({exc.code}): {body_err}"
+        ) from exc
+
+    max_values: list[int] = []
+    for point in payload.get("rollupDataPoints", []):
+        hr = point.get("heartRate") or {}
+        val = _to_optional_int(hr.get("beatsPerMinuteMax"))
+        if val is not None and val > 0:
+            max_values.append(val)
+    return max(max_values) if max_values else None
 
 
 def _parse_protobuf_seconds(duration_str: Any) -> float | None:
@@ -516,6 +595,8 @@ def parse_data_point(raw: dict[str, Any]) -> WorkoutActivity | None:
         avg_hr=_to_optional_int(metrics.get("averageHeartRateBeatsPerMinute")),
         calories=_to_optional_int(metrics.get("caloriesKcal")),
         active_zone_minutes=_to_optional_int(metrics.get("activeZoneMinutes")),
+        start_time_utc=start_raw,
+        end_time_utc=str(interval.get("endTime", "")).strip() or None,
         pool_length_m=pool_length_m,
         total_swim_lengths=_to_optional_int(metrics.get("totalSwimLengths")),
         avg_pace_sec_per_m=avg_pace_sec_per_m,
@@ -553,7 +634,13 @@ def render_workout_markdown(workout: WorkoutActivity) -> str:
     """Render a vault-compliant Obsidian markdown log (no YAML frontmatter)."""
     created_str = workout.start_time.strftime("%Y-%m-%d %H:%M")
     date_str = workout.start_time.strftime("%Y-%m-%d")
-    hr_str = f"Avg {workout.avg_hr} bpm" if workout.avg_hr is not None else "Avg __ bpm"
+    avg_hr_part = (
+        f"Avg {workout.avg_hr} bpm" if workout.avg_hr is not None else "Avg __ bpm"
+    )
+    max_hr_part = (
+        f"Max {workout.max_hr} bpm" if workout.max_hr is not None else "Max __ bpm"
+    )
+    hr_str = f"{avg_hr_part} | {max_hr_part}"
     cal_str = f"{workout.calories} kcal" if workout.calories is not None else "__ kcal"
     azm_line = (
         f"- **Active Zone Minutes:** {workout.active_zone_minutes}\n"
@@ -789,14 +876,21 @@ def cmd_sync(
             skipped_existing += 1
             continue
 
+        max_hr = fetch_workout_max_hr(
+            access_token, workout.start_time_utc, workout.end_time_utc
+        )
+        if max_hr is not None:
+            workout = replace(workout, max_hr=max_hr)
+
         dest = target_log_path(logs_dir, workout, planned_paths=planned_paths)
         planned_paths.add(dest)
         content = render_workout_markdown(workout)
         if dry_run:
+            max_hr_tag = f", max_hr={workout.max_hr}" if workout.max_hr else ""
             print(
                 f"[DRY RUN] Would create {_display_path(dest)} "
-                f"({workout.activity_name}, {workout.duration_min:g} min, "
-                f"id={workout.data_point_id})"
+                f"({workout.activity_name}, {workout.duration_min:g} min"
+                f"{max_hr_tag}, id={workout.data_point_id})"
             )
         else:
             logs_dir.mkdir(parents=True, exist_ok=True)
@@ -812,6 +906,171 @@ def cmd_sync(
         f"{skipped_existing} already imported, "
         f"{skipped_other} non-swim/gym skipped."
     )
+    return 0
+
+
+def _assert_local_only_path(path: Path) -> None:
+    """Refuse writing private readiness data into git-tracked repository paths."""
+    resolved = path.resolve()
+    notes_dir = (REPO_ROOT / ".notes").resolve()
+    if resolved.is_relative_to(REPO_ROOT) and not resolved.is_relative_to(notes_dir):
+        raise ValueError(
+            f"Refusing to write private readiness data to tracked repo path '{path}'. "
+            f"Use a path inside .notes/ (default: {DEFAULT_READINESS_PATH}) or outside the repo."
+        )
+
+
+def _date_dict_to_iso(date_obj: Any) -> str | None:
+    if not isinstance(date_obj, dict):
+        return None
+    try:
+        return date(
+            int(date_obj["year"]), int(date_obj["month"]), int(date_obj["day"])
+        ).isoformat()
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def aggregate_readiness_by_date(
+    rhr_points: list[dict[str, Any]],
+    hrv_points: list[dict[str, Any]],
+    sleep_points: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Combine daily RHR, HRV, and Sleep dataPoints into a date-keyed dict."""
+    by_date: dict[str, dict[str, Any]] = {}
+
+    for point in rhr_points:
+        rhr = point.get("dailyRestingHeartRate") or {}
+        day = _date_dict_to_iso(rhr.get("date"))
+        bpm = _to_optional_int(rhr.get("beatsPerMinute"))
+        if day and bpm is not None:
+            by_date.setdefault(day, {})["resting_hr_bpm"] = bpm
+
+    for point in hrv_points:
+        hrv = point.get("dailyHeartRateVariability") or {}
+        day = _date_dict_to_iso(hrv.get("date"))
+        if not day:
+            continue
+        entry = by_date.setdefault(day, {})
+        avg_ms = _to_optional_float(hrv.get("averageHeartRateVariabilityMilliseconds"))
+        deep_ms = _to_optional_float(
+            hrv.get("deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds")
+        )
+        non_rem = _to_optional_int(hrv.get("nonRemHeartRateBeatsPerMinute"))
+        if avg_ms is not None:
+            entry["hrv_avg_ms"] = round(avg_ms, 2)
+        if deep_ms is not None:
+            entry["hrv_deep_sleep_rmssd_ms"] = round(deep_ms, 2)
+        if non_rem is not None:
+            entry["non_rem_hr_bpm"] = non_rem
+
+    for point in sleep_points:
+        sleep = point.get("sleep") or {}
+        interval = sleep.get("interval") or {}
+        start_raw = str(interval.get("startTime", "")).strip()
+        end_raw = str(interval.get("endTime", "")).strip()
+        if not start_raw or not end_raw:
+            continue
+        start_local = _parse_local_datetime(start_raw, interval.get("startUtcOffset"))
+        end_local = _parse_local_datetime(end_raw, interval.get("endUtcOffset"))
+        wake_day = end_local.strftime("%Y-%m-%d")
+        in_bed_min = round(
+            max(0.0, (end_local - start_local).total_seconds()) / 60.0, 1
+        )
+
+        stages_sec: dict[str, float] = {}
+        for stage in sleep.get("stages") or []:
+            s_start = str(stage.get("startTime", "")).strip()
+            s_end = str(stage.get("endTime", "")).strip()
+            s_type = str(stage.get("type", "")).strip().lower()
+            if not s_start or not s_end or not s_type:
+                continue
+            dt0 = datetime.fromisoformat(s_start.replace("Z", "+00:00"))
+            dt1 = datetime.fromisoformat(s_end.replace("Z", "+00:00"))
+            stages_sec[s_type] = stages_sec.get(s_type, 0.0) + max(
+                0.0, (dt1 - dt0).total_seconds()
+            )
+
+        stages_min = {k: int(round(v / 60.0)) for k, v in stages_sec.items() if v > 0}
+        asleep_min = sum(v for k, v in stages_min.items() if k != "awake")
+        session_record: dict[str, Any] = {
+            "start": start_local.strftime("%Y-%m-%d %H:%M"),
+            "end": end_local.strftime("%Y-%m-%d %H:%M"),
+            "time_in_bed_min": in_bed_min,
+            "asleep_min": asleep_min if stages_min else int(round(in_bed_min)),
+        }
+        if stages_min:
+            session_record["stages_min"] = stages_min
+
+        entry = by_date.setdefault(wake_day, {})
+        existing_sleep = entry.get("sleep")
+        if (
+            existing_sleep is None
+            or session_record["time_in_bed_min"] > existing_sleep["time_in_bed_min"]
+        ):
+            entry["sleep"] = session_record
+
+    return dict(sorted(by_date.items(), reverse=True))
+
+
+def cmd_readiness(
+    config_dir: Path,
+    output_path: Path,
+    after_date: str,
+    dry_run: bool,
+) -> int:
+    """Fetch daily Resting HR, HRV, and Sleep into a local-only gitignored JSON file."""
+    _assert_local_only_path(output_path)
+    validated_after = _validate_iso_date(after_date)
+    config = load_config(config_dir)
+    access_token = get_valid_access_token(config_dir, config)
+
+    rhr_points = _fetch_paginated_data_points(
+        access_token,
+        GOOGLE_HEALTH_RHR_URL,
+        f'daily_resting_heart_rate.date >= "{validated_after}"',
+        allow_missing_scope=True,
+    )
+    hrv_points = _fetch_paginated_data_points(
+        access_token,
+        GOOGLE_HEALTH_HRV_URL,
+        f'daily_heart_rate_variability.date >= "{validated_after}"',
+        allow_missing_scope=True,
+    )
+    sleep_points = _fetch_paginated_data_points(
+        access_token,
+        GOOGLE_HEALTH_SLEEP_URL,
+        f'sleep.interval.civil_end_time >= "{validated_after}T00:00:00"',
+        allow_missing_scope=True,
+    )
+
+    fetched = aggregate_readiness_by_date(rhr_points, hrv_points, sleep_points)
+    existing: dict[str, Any] = {}
+    if output_path.exists():
+        raw_existing = json.loads(output_path.read_text(encoding="utf-8"))
+        if isinstance(raw_existing, dict) and isinstance(
+            raw_existing.get("days"), dict
+        ):
+            existing = dict(raw_existing["days"])
+
+    merged = {**existing, **fetched}
+    sorted_days = dict(sorted(merged.items(), reverse=True))
+    payload = {
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "days": sorted_days,
+    }
+
+    if dry_run:
+        print(
+            f"[DRY RUN] Would write {len(fetched)} day(s) "
+            f"(total {len(sorted_days)}) to {_display_path(output_path)}"
+        )
+    else:
+        _write_secure_json(output_path, payload)
+        print(
+            f"Saved {len(fetched)} day(s) (total {len(sorted_days)}) "
+            f"to {_display_path(output_path)} (0600, local-only)."
+        )
     return 0
 
 
@@ -859,6 +1118,34 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Import all Google Health exercise types instead of only swim/gym",
     )
+
+    readiness_parser = subparsers.add_parser(
+        "readiness",
+        help="Fetch local-only daily Resting HR, HRV, and Sleep into .notes/",
+    )
+    readiness_parser.add_argument(
+        "--days",
+        type=int,
+        default=30,
+        help="Lookback window in days if --after is not set (default: 30)",
+    )
+    readiness_parser.add_argument(
+        "--after",
+        type=str,
+        default=None,
+        help="Fetch readiness metrics on/after YYYY-MM-DD (overrides --days)",
+    )
+    readiness_parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_READINESS_PATH,
+        help=f"Local-only JSON path inside .notes/ or outside repo (default: {DEFAULT_READINESS_PATH})",
+    )
+    readiness_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview readiness sync without writing to disk",
+    )
     return parser
 
 
@@ -884,6 +1171,20 @@ def main(argv: list[str] | None = None) -> int:
             after_date=after_date,
             dry_run=args.dry_run,
             include_all=args.include_all,
+        )
+    if args.command == "readiness":
+        if args.days < 0:
+            parser.error("--days must be a non-negative integer.")
+        after_date = (
+            _validate_iso_date(args.after)
+            if args.after is not None
+            else (date.today() - timedelta(days=args.days)).isoformat()
+        )
+        return cmd_readiness(
+            config_dir=args.config_dir,
+            output_path=args.output,
+            after_date=after_date,
+            dry_run=args.dry_run,
         )
     return 1
 

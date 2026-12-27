@@ -243,6 +243,7 @@ class TestSyncAndCollisions(unittest.TestCase):
                 mock.patch.object(
                     sgh, "fetch_exercise_data_points", return_value=points
                 ),
+                mock.patch.object(sgh, "fetch_workout_max_hr", return_value=181),
                 redirect_stdout(buf),
             ):
                 rc = sgh.cmd_sync(
@@ -275,6 +276,7 @@ class TestSyncAndCollisions(unittest.TestCase):
                 mock.patch.object(
                     sgh, "fetch_exercise_data_points", return_value=points
                 ),
+                mock.patch.object(sgh, "fetch_workout_max_hr", return_value=184),
                 redirect_stdout(io.StringIO()),
             ):
                 sgh.cmd_sync(
@@ -283,6 +285,9 @@ class TestSyncAndCollisions(unittest.TestCase):
 
             log_file = logs_dir / "2026-11-21 - Swim.md"
             self.assertTrue(log_file.exists())
+            self.assertIn(
+                "Avg 144 bpm | Max 184 bpm", log_file.read_text(encoding="utf-8")
+            )
             log_file.write_text(
                 log_file.read_text(encoding="utf-8") + "\nManual note!\n",
                 encoding="utf-8",
@@ -293,6 +298,7 @@ class TestSyncAndCollisions(unittest.TestCase):
                 mock.patch.object(
                     sgh, "fetch_exercise_data_points", return_value=points
                 ),
+                mock.patch.object(sgh, "fetch_workout_max_hr", return_value=184),
                 redirect_stdout(io.StringIO()),
             ):
                 sgh.cmd_sync(
@@ -301,6 +307,102 @@ class TestSyncAndCollisions(unittest.TestCase):
 
             self.assertIn("Manual note!", log_file.read_text(encoding="utf-8"))
             self.assertEqual(len(list(logs_dir.glob("*.md"))), 1)
+
+
+class TestMaxHrAndReadiness(unittest.TestCase):
+    def test_fetch_workout_max_hr_returns_max_and_handles_403(self) -> None:
+        class FakeResp:
+            def read(self) -> bytes:
+                return json.dumps(
+                    {
+                        "rollupDataPoints": [
+                            {"heartRate": {"beatsPerMinuteMax": 172}},
+                            {"heartRate": {"beatsPerMinuteMax": 188}},
+                        ]
+                    }
+                ).encode("utf-8")
+
+            def __enter__(self) -> FakeResp:
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        with mock.patch("urllib.request.urlopen", return_value=FakeResp()):
+            max_hr = sgh.fetch_workout_max_hr(
+                "tok", "2026-12-19T09:33:10Z", "2026-12-19T11:00:16Z"
+            )
+        self.assertEqual(max_hr, 188)
+
+        err_403 = sgh.urllib.error.HTTPError(
+            url=sgh.GOOGLE_HEALTH_HR_ROLLUP_URL,
+            code=403,
+            msg="Forbidden",
+            hdrs=None,  # type: ignore[arg-type]
+            fp=io.BytesIO(b"missing scope"),
+        )
+        with mock.patch("urllib.request.urlopen", side_effect=err_403):
+            self.assertIsNone(
+                sgh.fetch_workout_max_hr(
+                    "tok", "2026-12-19T09:33:10Z", "2026-12-19T11:00:16Z"
+                )
+            )
+
+    def test_assert_local_only_path_blocks_tracked_repo_paths(self) -> None:
+        sgh._assert_local_only_path(sgh.DEFAULT_READINESS_PATH)
+        sgh._assert_local_only_path(Path("/tmp/readiness.json"))
+        with self.assertRaises(ValueError):
+            sgh._assert_local_only_path(sgh.REPO_ROOT / "Training" / "readiness.json")
+
+    def test_aggregate_readiness_by_date_combines_rhr_hrv_sleep(self) -> None:
+        rhr = [
+            {
+                "dailyRestingHeartRate": {
+                    "date": {"year": 2026, "month": 12, "day": 27},
+                    "beatsPerMinute": "56",
+                }
+            }
+        ]
+        hrv = [
+            {
+                "dailyHeartRateVariability": {
+                    "date": {"year": 2026, "month": 12, "day": 27},
+                    "averageHeartRateVariabilityMilliseconds": 96.35,
+                    "deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds": 41.05,
+                    "nonRemHeartRateBeatsPerMinute": "52",
+                }
+            }
+        ]
+        sleep = [
+            {
+                "sleep": {
+                    "interval": {
+                        "startTime": "2026-12-26T23:00:00Z",
+                        "startUtcOffset": "3600s",
+                        "endTime": "2026-12-27T07:00:00Z",
+                        "endUtcOffset": "3600s",
+                    },
+                    "stages": [
+                        {
+                            "startTime": "2026-12-26T23:00:00Z",
+                            "endTime": "2026-12-26T23:30:00Z",
+                            "type": "AWAKE",
+                        },
+                        {
+                            "startTime": "2026-12-26T23:30:00Z",
+                            "endTime": "2026-12-27T07:00:00Z",
+                            "type": "DEEP",
+                        },
+                    ],
+                }
+            }
+        ]
+        result = sgh.aggregate_readiness_by_date(rhr, hrv, sleep)
+        day = result["2026-12-27"]
+        self.assertEqual(day["resting_hr_bpm"], 56)
+        self.assertEqual(day["hrv_avg_ms"], 96.35)
+        self.assertEqual(day["sleep"]["asleep_min"], 450)
+        self.assertEqual(day["sleep"]["stages_min"], {"awake": 30, "deep": 450})
 
 
 if __name__ == "__main__":

@@ -18,6 +18,8 @@ Zero-dependency Python CLI that imports swimming and gym workouts from the **Goo
 3. Under **Test users**, add the Google account linked to your Pixel Watch 2 / Google Health.
 4. Under **Data Access / Scopes**, add:
    - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`
+   - `https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly` _(workout Max HR + local daily Resting HR & HRV)_
+   - `https://www.googleapis.com/auth/googlehealth.sleep.readonly` _(local daily Sleep)_
 
 ### 3. Create OAuth 2.0 Credentials
 
@@ -62,6 +64,12 @@ Backfill from a specific date:
 
 ```bash
 python3 scripts/training/sync_google_health.py sync --after 2026-01-01
+```
+
+Pull daily **Resting HR, HRV, and Sleep** locally (stored strictly inside gitignored `.notes/training/readiness.json` with `0600` permissions — never pushed):
+
+```bash
+python3 scripts/training/sync_google_health.py readiness --days 30
 ```
 
 ## Notes on Idempotency & Testing
