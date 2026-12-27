@@ -27,7 +27,7 @@ Central hub for specialty coffee agronomy, roasting science, sensory analysis, b
 
 ## Brewing Gear & Reference Settings
 
-| Equipment | Role | Espresso | AeroPress | V60 (Conical) | Origami (Wave / Conical) |
+| Equipment | Role | Espresso | AeroPress | V60 01 (Conical) | Origami M (02 Conical / Kalita 185 Wave) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Timemore Chestnut C3S Pro** | Hand Grinder | 7–9 clicks | 11–13 clicks | 13–15 clicks | 14–16 clicks |
 | **Sage Built-in Grinder** | Conical Grinder | Step 8–14 | — | — | — |
@@ -51,6 +51,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-27 | Inmaculada Geisha Natural | Sensorio | Colombia / Natural (Geisha) | Café Pour Over (Rome) & Home Bag | 8 / 10 | [[Logs/Sensorio - Inmaculada Geisha Natural\|Inmaculada Geisha]] |
 | 2026-11-21 | Bar Takeover (Spro + Milky) | Rose × Commercial (Matt Winton) | Panama / Colombia (Competition) | Café Tasting | 9 & 10 / 10 | [[Logs/Rose x Commercial - Bar Takeover (Matt Winton)\|Rose × Commercial]] |
 | 2026-11-21 | The Fermentation Project (4×2) | Zeff Coffee + Friend's Roaster | Same-lot 4-process experiment | Home Cupping (Favs: #2 & #3) | Cupping | [[Logs/The Fermentation Project - Home Cupping\|Fermentation Project]] |
 | 2026-11-21 | Quebraditas | Jack LeFleur | Colombia / Orange Bourbon | Sage (2) & Festival Pour Over | 8.5 / 10 | [[Logs/Jack LeFleur - Quebraditas\|Quebraditas]] |

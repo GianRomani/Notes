@@ -7,8 +7,8 @@ The **James Hoffmann V60 Technique** (1-cup 5-pour and classic 2-pour variants) 
 
 ## Equipment & Baseline Parameters
 
-- **Brewer:** Hario V60 (01 or 02)
-- **Filter:** Hario Bleached Paper Filter (rinsed with hot water)
+- **Brewer:** Hario V60 01
+- **Filter:** Hario 01 Bleached Paper Filter (rinsed with hot water)
 - **Grinder & Baseline Setting:**
   - **Timemore Chestnut C3S Pro:** 13–15 clicks (Medium-Fine)
   - **Sage Built-in Grinder:** Filter range (if needed, though C3S Pro is preferred for unimodal clarity)
