@@ -34,7 +34,7 @@ def _make_swim_point(
             },
             "exerciseType": "SWIMMING_POOL",
             "displayName": "Pool Swim",
-            "poolLengthMillimeters": 25000,
+            "exerciseMetadata": {"poolLengthMillimeters": "25000"},
             "metricsSummary": {
                 "caloriesKcal": 480,
                 "distanceMillimeters": 2000000,
@@ -156,7 +156,8 @@ class TestApiFilterAndParsing(unittest.TestCase):
         self.assertEqual(len(points), 2)
         qs = urllib.parse.parse_qs(urllib.parse.urlparse(captured_urls[0]).query)
         self.assertEqual(
-            qs["filter"], ['exercise.interval.start_time >= "2026-11-01T00:00:00Z"']
+            qs["filter"],
+            ['exercise.interval.civil_start_time >= "2026-11-01T00:00:00"'],
         )
         qs2 = urllib.parse.parse_qs(urllib.parse.urlparse(captured_urls[1]).query)
         self.assertEqual(qs2["pageToken"], ["tok2"])

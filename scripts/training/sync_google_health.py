@@ -351,7 +351,7 @@ def fetch_exercise_data_points(
     validated_date = _validate_iso_date(after_date)
     all_points: list[dict[str, Any]] = []
     page_token: str | None = None
-    filter_expr = f'exercise.interval.start_time >= "{validated_date}T00:00:00Z"'
+    filter_expr = f'exercise.interval.civil_start_time >= "{validated_date}T00:00:00"'
 
     while True:
         params: dict[str, str] = {
@@ -487,14 +487,19 @@ def parse_data_point(raw: dict[str, Any]) -> WorkoutActivity | None:
     )
 
     metrics = exercise.get("metricsSummary") or {}
+    metadata = exercise.get("exerciseMetadata") or {}
     dist_mm = _to_optional_float(metrics.get("distanceMillimeters"))
     distance_m = dist_mm / 1000.0 if dist_mm is not None and dist_mm > 0 else None
 
-    pool_mm = _to_optional_float(
-        exercise.get("poolLengthMillimeters")
+    raw_pool_mm = (
+        metadata.get("poolLengthMillimeters")
+        if isinstance(metadata, dict)
+        and metadata.get("poolLengthMillimeters") is not None
+        else exercise.get("poolLengthMillimeters")
         if exercise.get("poolLengthMillimeters") is not None
         else metrics.get("poolLengthMillimeters")
     )
+    pool_mm = _to_optional_float(raw_pool_mm)
     pool_length_m = pool_mm / 1000.0 if pool_mm is not None and pool_mm > 0 else None
 
     avg_pace = _to_optional_float(metrics.get("averagePaceSecondsPerMeter"))
