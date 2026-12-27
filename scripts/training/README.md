@@ -64,7 +64,13 @@ Backfill from a specific date:
 python3 scripts/training/sync_google_health.py sync --after 2026-01-01
 ```
 
-## Notes on Idempotency
+## Notes on Idempotency & Testing
 
 - Every imported note records its `Google Health ID`.
 - Re-running `sync` scans `Training/Logs/` and skips any already-imported session, so manual edits (main set details, gym exercises, shoulder/recovery notes) are never overwritten.
+- Passing `--include-all` imports non-swim/gym workouts (e.g., running, cycling) using a generic `#training/workout_log` template rather than the gym template.
+- Run the stdlib unit tests with:
+
+```bash
+python3 -m unittest discover -s scripts/training -p "test_*.py" -v
+```

@@ -36,6 +36,7 @@ GOOGLE_HEALTH_EXERCISE_URL = (
 
 DEFAULT_CONFIG_DIR = Path.home() / ".config" / "google-health-sync"
 DEFAULT_REDIRECT_URI = "http://127.0.0.1:8765/callback"
+OAUTH_CALLBACK_TIMEOUT_SEC = 180
 DEFAULT_SCOPE = (
     "https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly"
 )
@@ -82,14 +83,42 @@ class WorkoutActivity:
     avg_hr: int | None
     calories: int | None
     active_zone_minutes: int | None
+    pool_length_m: float | None = None
+    total_swim_lengths: int | None = None
+    avg_pace_sec_per_m: float | None = None
+    hr_zone_minutes: dict[str, int] | None = None
 
 
 def _write_secure_json(path: Path, payload: dict[str, Any]) -> None:
-    """Write JSON to disk with owner-only permissions (0600)."""
+    """Write JSON to disk with owner-only permissions (0600) without a TOCTOU window."""
     path.parent.mkdir(parents=True, exist_ok=True)
     os.chmod(path.parent, 0o700)
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    serialized = json.dumps(payload, indent=2) + "\n"
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(serialized)
     os.chmod(path, 0o600)
+
+
+def _extract_redirect_uri(data: dict[str, Any]) -> str:
+    """Extract redirect URI from flat config or Google Cloud downloaded OAuth JSON."""
+    single = str(data.get("redirect_uri", "")).strip()
+    if single:
+        return single
+
+    raw_uris = data.get("redirect_uris")
+    if isinstance(raw_uris, list):
+        candidates = [str(uri).strip() for uri in raw_uris if str(uri).strip()]
+        for uri in candidates:
+            parsed = urllib.parse.urlparse(uri)
+            if parsed.hostname in ("127.0.0.1", "localhost") and parsed.port:
+                return uri
+        for uri in candidates:
+            parsed = urllib.parse.urlparse(uri)
+            if parsed.hostname not in ("127.0.0.1", "localhost"):
+                return uri
+
+    return DEFAULT_REDIRECT_URI
 
 
 def load_config(config_dir: Path) -> GoogleHealthConfig:
@@ -109,7 +138,7 @@ def load_config(config_dir: Path) -> GoogleHealthConfig:
     data = raw.get("installed") or raw.get("web") or raw
     client_id = str(data.get("client_id", "")).strip()
     client_secret = str(data.get("client_secret", "")).strip()
-    redirect_uri = str(data.get("redirect_uri", DEFAULT_REDIRECT_URI)).strip()
+    redirect_uri = _extract_redirect_uri(data)
 
     if not client_id or not client_secret or "YOUR_" in client_id:
         raise ValueError(
@@ -212,6 +241,12 @@ def cmd_auth(config_dir: Path) -> int:
             elif "code" in qs:
                 received["code"] = qs["code"][0]
                 received["state"] = qs.get("state", [""])[0]
+            else:
+                self.send_response(400)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(b"Missing OAuth code or error parameter.")
+                return
 
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -226,19 +261,26 @@ def cmd_auth(config_dir: Path) -> int:
             return
 
     server = http.server.HTTPServer((host, port), CallbackHandler)
+    server.timeout = 1.0
     print("Opening browser for Google Health API authorization...")
     print(f"If it does not open automatically, visit:\n{auth_url}\n")
     webbrowser.open(auth_url)
 
+    deadline = time.monotonic() + OAUTH_CALLBACK_TIMEOUT_SEC
     try:
         while not received:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(
+                    f"Timed out after {OAUTH_CALLBACK_TIMEOUT_SEC}s waiting for "
+                    "Google OAuth callback."
+                )
             server.handle_request()
     finally:
         server.server_close()
 
     if "error" in received:
         raise RuntimeError(f"Google authorization failed: {received['error']}")
-    if received.get("state") != state:
+    if not secrets.compare_digest(received.get("state", ""), state):
         raise RuntimeError("OAuth state mismatch; aborting authorization.")
 
     tokens = _post_token(
@@ -290,15 +332,26 @@ def get_valid_access_token(config_dir: Path, config: GoogleHealthConfig) -> str:
     return str(refreshed["access_token"])
 
 
+def _validate_iso_date(date_str: str) -> str:
+    """Validate YYYY-MM-DD date string and return canonical ISO format."""
+    try:
+        return date.fromisoformat(date_str.strip()).isoformat()
+    except ValueError as exc:
+        raise ValueError(
+            f"Invalid date '{date_str}'. Expected YYYY-MM-DD format."
+        ) from exc
+
+
 def fetch_exercise_data_points(
     access_token: str,
     after_date: str,
     page_size: int = 100,
 ) -> list[dict[str, Any]]:
     """Fetch exercise dataPoints from Google Health API v4 with pagination."""
+    validated_date = _validate_iso_date(after_date)
     all_points: list[dict[str, Any]] = []
     page_token: str | None = None
-    filter_expr = f'interval.start_time >= "{after_date}T00:00:00Z"'
+    filter_expr = f'exercise.interval.start_time >= "{validated_date}T00:00:00Z"'
 
     while True:
         params: dict[str, str] = {
@@ -375,6 +428,35 @@ def _to_optional_int(value: Any) -> int | None:
         return None
 
 
+def _to_optional_float(value: Any) -> float | None:
+    if value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_hr_zone_minutes(raw_zones: Any) -> dict[str, int] | None:
+    """Convert heartRateZoneDurations protobuf strings into rounded minutes."""
+    if not isinstance(raw_zones, dict):
+        return None
+    zone_map = (
+        ("lightTime", "Light"),
+        ("moderateTime", "Moderate"),
+        ("vigorousTime", "Vigorous"),
+        ("peakTime", "Peak"),
+    )
+    parsed: dict[str, int] = {}
+    for key, label in zone_map:
+        secs = _parse_protobuf_seconds(raw_zones.get(key))
+        if secs is not None and secs > 0:
+            mins = int(round(secs / 60.0))
+            if mins > 0:
+                parsed[label] = mins
+    return parsed or None
+
+
 def parse_data_point(raw: dict[str, Any]) -> WorkoutActivity | None:
     """Convert a raw Google Health v4 exercise dataPoint into a WorkoutActivity."""
     resource_name = str(raw.get("name", "")).strip()
@@ -405,14 +487,18 @@ def parse_data_point(raw: dict[str, Any]) -> WorkoutActivity | None:
     )
 
     metrics = exercise.get("metricsSummary") or {}
-    dist_mm = metrics.get("distanceMillimeters")
-    distance_m: float | None = None
-    if dist_mm is not None:
-        try:
-            dist_val = float(dist_mm) / 1000.0
-            distance_m = dist_val if dist_val > 0 else None
-        except (TypeError, ValueError):
-            distance_m = None
+    dist_mm = _to_optional_float(metrics.get("distanceMillimeters"))
+    distance_m = dist_mm / 1000.0 if dist_mm is not None and dist_mm > 0 else None
+
+    pool_mm = _to_optional_float(
+        exercise.get("poolLengthMillimeters")
+        if exercise.get("poolLengthMillimeters") is not None
+        else metrics.get("poolLengthMillimeters")
+    )
+    pool_length_m = pool_mm / 1000.0 if pool_mm is not None and pool_mm > 0 else None
+
+    avg_pace = _to_optional_float(metrics.get("averagePaceSecondsPerMeter"))
+    avg_pace_sec_per_m = avg_pace if avg_pace is not None and avg_pace > 0 else None
 
     return WorkoutActivity(
         data_point_id=data_point_id,
@@ -425,19 +511,37 @@ def parse_data_point(raw: dict[str, Any]) -> WorkoutActivity | None:
         avg_hr=_to_optional_int(metrics.get("averageHeartRateBeatsPerMinute")),
         calories=_to_optional_int(metrics.get("caloriesKcal")),
         active_zone_minutes=_to_optional_int(metrics.get("activeZoneMinutes")),
+        pool_length_m=pool_length_m,
+        total_swim_lengths=_to_optional_int(metrics.get("totalSwimLengths")),
+        avg_pace_sec_per_m=avg_pace_sec_per_m,
+        hr_zone_minutes=_parse_hr_zone_minutes(metrics.get("heartRateZoneDurations")),
     )
 
 
-def _format_swim_pace(distance_m: float | None, duration_min: float) -> str:
-    if not distance_m or distance_m <= 0 or duration_min <= 0:
+def _format_swim_pace(
+    distance_m: float | None,
+    duration_min: float,
+    avg_pace_sec_per_m: float | None = None,
+) -> str:
+    if avg_pace_sec_per_m is not None and avg_pace_sec_per_m > 0:
+        seconds_per_100m = avg_pace_sec_per_m * 100.0
+    elif distance_m and distance_m > 0 and duration_min > 0:
+        seconds_per_100m = (duration_min * 60.0) / (distance_m / 100.0)
+    else:
         return "__:__ / 100m"
-    seconds_per_100m = (duration_min * 60.0) / (distance_m / 100.0)
     mins = int(seconds_per_100m // 60)
     secs = int(round(seconds_per_100m % 60))
     if secs == 60:
         mins += 1
         secs = 0
     return f"{mins}:{secs:02d} / 100m"
+
+
+def _format_hr_zones_line(hr_zone_minutes: dict[str, int] | None) -> str:
+    if not hr_zone_minutes:
+        return ""
+    parts = [f"{label} {mins} min" for label, mins in hr_zone_minutes.items()]
+    return f"- **HR Zones:** {' | '.join(parts)}\n"
 
 
 def render_workout_markdown(workout: WorkoutActivity) -> str:
@@ -451,14 +555,27 @@ def render_workout_markdown(workout: WorkoutActivity) -> str:
         if workout.active_zone_minutes is not None
         else ""
     )
+    hr_zones_line = _format_hr_zones_line(workout.hr_zone_minutes)
 
     if workout.discipline == "swim":
+        pool_str = (
+            f"{workout.pool_length_m:g} m"
+            if workout.pool_length_m is not None
+            else "(25m / 50m)"
+        )
         dist_str = (
             f"{int(round(workout.distance_m))} m"
             if workout.distance_m is not None
             else "__ m"
         )
-        pace_str = _format_swim_pace(workout.distance_m, workout.duration_min)
+        lengths_line = (
+            f"- **Total Lengths:** {workout.total_swim_lengths}\n"
+            if workout.total_swim_lengths is not None
+            else ""
+        )
+        pace_str = _format_swim_pace(
+            workout.distance_m, workout.duration_min, workout.avg_pace_sec_per_m
+        )
         return (
             f"Created: {created_str}\n"
             "#training/swim_log #note\n\n"
@@ -466,11 +583,13 @@ def render_workout_markdown(workout: WorkoutActivity) -> str:
             "## Session Overview\n\n"
             f"- **Date:** {date_str}\n"
             "- **Session Type:** (Zurileu Team / Weekend Long / Solo)\n"
-            "- **Pool Length:** (25m / 50m)\n"
+            f"- **Pool Length:** {pool_str}\n"
             f"- **Total Distance:** {dist_str}\n"
+            f"{lengths_line}"
             f"- **Duration:** {workout.duration_min:g} min\n"
             f"- **Average Pace:** {pace_str}\n"
             f"- **Heart Rate (Pixel Watch 2 / Google Health):** {hr_str}\n"
+            f"{hr_zones_line}"
             f"- **Calories:** {cal_str}\n"
             f"{azm_line}"
             "- **RPE (1–10):**\n"
@@ -497,38 +616,73 @@ def render_workout_markdown(workout: WorkoutActivity) -> str:
             "#training #swimming #swim_log\n"
         )
 
+    if workout.discipline == "gym":
+        return (
+            f"Created: {created_str}\n"
+            "#training/gym_log #note\n\n"
+            f"**{date_str} — {workout.activity_name}** — Imported from Pixel Watch 2 / Google Health.\n\n"
+            "## Session Overview\n\n"
+            f"- **Date:** {date_str}\n"
+            "- **Program / Split:** (Full Body A / Full Body B / Custom)\n"
+            f"- **Duration:** {workout.duration_min:g} min\n"
+            f"- **Heart Rate (Pixel Watch 2 / Google Health):** {hr_str}\n"
+            f"{hr_zones_line}"
+            f"- **Calories:** {cal_str}\n"
+            f"{azm_line}"
+            "- **RPE (1–10):**\n"
+            "- **Pre-Session Mobility Completed:** (Yes / Partial / No)\n"
+            "- **Data Source:** Google Health API v4\n"
+            f"- **Google Health ID:** `{workout.data_point_id}`\n\n"
+            "---\n\n"
+            "## Exercise Log\n\n"
+            "| Exercise | Sets x Reps | Load (kg) | RIR | Notes |\n"
+            "| :--- | :--- | :--- | :---: | :--- |\n"
+            "| | | | | |\n\n"
+            "---\n\n"
+            "## Joint Health & Progression Notes\n\n"
+            "- **Shoulders / Back / Knees Check:** (Pain-free / Tight / Sore)\n"
+            "- **Fatigue Impact on Upcoming Swim:** (Low / Moderate / High)\n"
+            "- **Next Session Progression:**\n\n"
+            "---\n\n"
+            "## See Also\n\n"
+            "- [[Training Dashboard]]\n"
+            "- [[Training/Logs/Training Data and Logs Overview|Training Data and Logs Overview]]\n"
+            "- [[Training/Gym/Programs/Two-Day Gym Program|Two-Day Gym Program]]\n\n"
+            "#### Tags\n"
+            "#training #gym #gym_log #strength_training\n"
+        )
+
+    dist_line = (
+        f"- **Distance:** {workout.distance_m / 1000.0:.2f} km\n"
+        if workout.distance_m is not None
+        else ""
+    )
     return (
         f"Created: {created_str}\n"
-        "#training/gym_log #note\n\n"
+        "#training/workout_log #note\n\n"
         f"**{date_str} — {workout.activity_name}** — Imported from Pixel Watch 2 / Google Health.\n\n"
         "## Session Overview\n\n"
         f"- **Date:** {date_str}\n"
-        "- **Program / Split:** (Full Body A / Full Body B / Custom)\n"
+        f"- **Activity:** {workout.activity_name}\n"
+        f"{dist_line}"
         f"- **Duration:** {workout.duration_min:g} min\n"
         f"- **Heart Rate (Pixel Watch 2 / Google Health):** {hr_str}\n"
+        f"{hr_zones_line}"
         f"- **Calories:** {cal_str}\n"
         f"{azm_line}"
         "- **RPE (1–10):**\n"
-        "- **Pre-Session Mobility Completed:** (Yes / Partial / No)\n"
         "- **Data Source:** Google Health API v4\n"
         f"- **Google Health ID:** `{workout.data_point_id}`\n\n"
         "---\n\n"
-        "## Exercise Log\n\n"
-        "| Exercise | Sets x Reps | Load (kg) | RIR | Notes |\n"
-        "| :--- | :--- | :--- | :---: | :--- |\n"
-        "| | | | | |\n\n"
-        "---\n\n"
-        "## Joint Health & Progression Notes\n\n"
-        "- **Shoulders / Back / Knees Check:** (Pain-free / Tight / Sore)\n"
-        "- **Fatigue Impact on Upcoming Swim:** (Low / Moderate / High)\n"
-        "- **Next Session Progression:**\n\n"
+        "## Notes\n\n"
+        "- **Session Notes:**\n"
+        "- **Body & Recovery Feel:**\n\n"
         "---\n\n"
         "## See Also\n\n"
         "- [[Training Dashboard]]\n"
-        "- [[Training/Logs/Training Data and Logs Overview|Training Data and Logs Overview]]\n"
-        "- [[Training/Gym/Programs/Two-Day Gym Program|Two-Day Gym Program]]\n\n"
+        "- [[Training/Logs/Training Data and Logs Overview|Training Data and Logs Overview]]\n\n"
         "#### Tags\n"
-        "#training #gym #gym_log #strength_training\n"
+        "#training #workout_log\n"
     )
 
 
@@ -545,15 +699,59 @@ def find_existing_ids(logs_dir: Path) -> set[str]:
     return ids
 
 
-def target_log_path(logs_dir: Path, workout: WorkoutActivity) -> Path:
-    """Compute a collision-free filename in Training/Logs/."""
+def _sanitize_filename_label(text: str) -> str:
+    cleaned = re.sub(r'[\\/:*?"<>|]+', " ", text)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .")
+    return cleaned or "Workout"
+
+
+def target_log_path(
+    logs_dir: Path,
+    workout: WorkoutActivity,
+    planned_paths: set[Path] | None = None,
+) -> Path:
+    """Compute a collision-free filename in Training/Logs/ without overwriting."""
+    taken = planned_paths if planned_paths is not None else set()
     date_str = workout.start_time.strftime("%Y-%m-%d")
-    label = "Swim" if workout.discipline == "swim" else "Gym"
-    candidate = logs_dir / f"{date_str} - {label}.md"
-    if not candidate.exists():
-        return candidate
+    if workout.discipline == "swim":
+        label = "Swim"
+    elif workout.discipline == "gym":
+        label = "Gym"
+    else:
+        label = _sanitize_filename_label(workout.activity_name)
+
+    def _is_available(candidate: Path) -> bool:
+        return not candidate.exists() and candidate not in taken
+
+    base = logs_dir / f"{date_str} - {label}.md"
+    if _is_available(base):
+        return base
+
     time_suffix = workout.start_time.strftime("%H%M")
-    return logs_dir / f"{date_str} - {label} {time_suffix}.md"
+    timed = logs_dir / f"{date_str} - {label} {time_suffix}.md"
+    if _is_available(timed):
+        return timed
+
+    short_id = re.sub(r"[^A-Za-z0-9_-]+", "", workout.data_point_id)[-8:] or "dup"
+    with_id = logs_dir / f"{date_str} - {label} {time_suffix}-{short_id}.md"
+    if _is_available(with_id):
+        return with_id
+
+    counter = 2
+    while True:
+        numbered = (
+            logs_dir / f"{date_str} - {label} {time_suffix}-{short_id}-{counter}.md"
+        )
+        if _is_available(numbered):
+            return numbered
+        counter += 1
+
+
+def _display_path(path: Path) -> str:
+    resolved = path.resolve()
+    if resolved.is_relative_to(REPO_ROOT):
+        return str(resolved.relative_to(REPO_ROOT))
+    return str(path)
 
 
 def cmd_sync(
@@ -564,11 +762,13 @@ def cmd_sync(
     include_all: bool,
 ) -> int:
     """Fetch Google Health workouts and write new Obsidian markdown logs."""
+    validated_after = _validate_iso_date(after_date)
     config = load_config(config_dir)
     access_token = get_valid_access_token(config_dir, config)
-    raw_points = fetch_exercise_data_points(access_token, after_date=after_date)
+    raw_points = fetch_exercise_data_points(access_token, after_date=validated_after)
 
     existing_ids = find_existing_ids(logs_dir)
+    planned_paths: set[Path] = set()
     created_count = 0
     skipped_existing = 0
     skipped_other = 0
@@ -584,24 +784,25 @@ def cmd_sync(
             skipped_existing += 1
             continue
 
-        dest = target_log_path(logs_dir, workout)
+        dest = target_log_path(logs_dir, workout, planned_paths=planned_paths)
+        planned_paths.add(dest)
         content = render_workout_markdown(workout)
         if dry_run:
             print(
-                f"[DRY RUN] Would create {dest.relative_to(REPO_ROOT)} "
+                f"[DRY RUN] Would create {_display_path(dest)} "
                 f"({workout.activity_name}, {workout.duration_min:g} min, "
                 f"id={workout.data_point_id})"
             )
         else:
             logs_dir.mkdir(parents=True, exist_ok=True)
             dest.write_text(content, encoding="utf-8")
-            print(f"Created {dest.relative_to(REPO_ROOT)}")
+            print(f"Created {_display_path(dest)}")
 
         existing_ids.add(workout.data_point_id)
         created_count += 1
 
     print(
-        f"Sync complete (after {after_date}): "
+        f"Sync complete (after {validated_after}): "
         f"{created_count} {'planned' if dry_run else 'created'}, "
         f"{skipped_existing} already imported, "
         f"{skipped_other} non-swim/gym skipped."
@@ -665,8 +866,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "auth":
         return cmd_auth(args.config_dir)
     if args.command == "sync":
+        if args.days < 0:
+            parser.error("--days must be a non-negative integer.")
         after_date = (
-            args.after or (date.today() - timedelta(days=args.days)).isoformat()
+            _validate_iso_date(args.after)
+            if args.after is not None
+            else (date.today() - timedelta(days=args.days)).isoformat()
         )
         return cmd_sync(
             config_dir=args.config_dir,
