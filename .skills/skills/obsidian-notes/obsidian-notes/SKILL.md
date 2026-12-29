@@ -27,20 +27,25 @@ The goal is consistency: every note should feel like it was written by the same 
 │   │   └── Machine Translation/
 │   ├── Recommender Systems/
 │   └── Unsupervised/       # Clustering, topic modelling
+├── Software Engineering/
+│   ├── Architecture & Design/  # Hexagonal architecture, Build to Delete, Negative Space
+│   ├── SDLC & Factories/       # Agentic SDLC, Software Factories, DevOps
+│   └── Tools & Data/           # SQL, Spark, Python packaging/tooling, Debugging
 ├── Cybersecurity/
 │   └── OSCP/
 ├── Papers/                 # Paper summaries by topic
 ├── Study/                  # Study artefacts: flashcards, scenarios, exam prep
 │   └── OSCP/               # OSCP-specific flashcards and practice scenarios
 ├── Inbox/                  # Raw ideas, links, unprocessed thoughts — triage later
-├── Miscellaneous/          # Programming, interviews, other
+├── Miscellaneous/          # Interviews (including DSA), Switzerland, other
 ├── Templates/              # Note templates (#note, #quicknote, #paper)
 └── Attachments/            # Images and media
 ```
 
 When placing a new note, pick the most specific existing folder. Key placement guidelines:
 
-- **Agentic AI/** — AI agents, RAG pipelines, MCP protocol, multi-agent orchestration, agentic frameworks
+- **Agentic AI/** — AI agents, agent harnesses, loop engineering, RAG pipelines, MCP protocol, multi-agent orchestration, agentic frameworks
+- **Software Engineering/** — Software architecture & design (`Architecture & Design/`), SDLC, Software Factories, and DevOps (`SDLC & Factories/`), SQL, data engineering, Python tooling, and debugging (`Tools & Data/`)
 - **AI Safety/** — LLM vulnerabilities, prompt injection, OWASP Top 10, red teaming, agentic security
 - **Computer Vision/** — CNN architectures, image models (CLIP), segmentation, image captioning
 - **Deep Learning/** — Foundational concepts only (backpropagation, autoencoders, GANs, attention mechanisms, activation functions)
