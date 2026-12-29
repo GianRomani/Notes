@@ -156,14 +156,16 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Check if Site Assets Changed
         id: changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] || [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only HEAD~1 HEAD | grep -Eq '^(custom-site-assets/|netlify\.toml)'; then
+          elif git diff --name-only "origin/${BASE_REF}...HEAD" | grep -Eq '^(custom-site-assets/|netlify\.toml)'; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
           else
             echo "run_build=false" >> "$GITHUB_OUTPUT"
