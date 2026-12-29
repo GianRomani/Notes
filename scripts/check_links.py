@@ -160,6 +160,8 @@ def check_url(url: str, timeout: float) -> tuple[str, str]:
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, headers=headers, method=method)
         try:
+            # Scheme is strictly validated to http/https above (blocks file:// SSRF).
+            # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 code = resp.getcode()
                 if code and 200 <= code < 400:
