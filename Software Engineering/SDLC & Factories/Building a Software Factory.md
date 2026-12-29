@@ -75,6 +75,16 @@ graph LR
 3. **Add two-tier review:** Place a cross-model critic/security agent ahead of human reviewers so humans focus on architecture and domain invariants.
 4. **Shift upstream to specs and holdouts:** Standardise short specs before implementation, and move critical E2E tests into a holdout suite the coding agent cannot modify.
 
+## Implementation Pitfalls
+
+Moving a factory from whiteboard diagram to working scripts surfaces a recurring set of failure modes in the outer harness rather than the model:
+
+- **No-progress detection gets fooled by noisy output:** Hashing raw test logs breaks when runners print timestamps or durations -> hash repository state (including nested untracked files via `git status --porcelain -uall -z` with symlink containment) plus the boolean gate outcome instead.
+- **Unscoped diffs bypass size limits:** Checking only `git diff` against a moving `HEAD` misses newly created directories and resets to zero if an agent commits inside the worktree -> diff against a pinned base commit SHA and count untracked files explicitly.
+- **Local-to-CI gate drift causes noisy retries:** Version mismatches between local linters and pre-commit hooks, inverted hook order (formatting before lint autofix), or missing type stubs pass locally and fail in CI -> keep local check targets aligned with CI hook versions and order.
+- **Workflow permissions and advisory checks leak easily:** Granting `security-events: write` at the workflow top level exposes it to untrusted PR test jobs -> keep top-level permissions read-only and scope write permissions strictly to SARIF-uploading jobs. Place `continue-on-error` on advisory steps rather than entire jobs so non-blocking audits remain visible without failing PR status checks.
+- **Mocked loop tests miss real CLI contracts:** Unit tests with stubbed agents verify circuit breakers cleanly, but real agent CLIs vary in stdin vs. flag handling, sandbox write paths, and exit codes -> record truncated agent error and summary snippets in every loop run receipt so non-zero exits and clean zero-diff runs are immediately diagnosable.
+
 ## References
 
 1. [StrongDM Software Factory](https://factory.strongdm.ai/)
