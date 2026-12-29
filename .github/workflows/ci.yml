@@ -176,6 +176,14 @@ jobs:
           enable-cache: true
           python-version: "3.12"
 
+      - name: Install Zola 0.15.2
+        if: steps.changes.outputs.run_build == 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/bin"
+          curl -sSfL "https://github.com/getzola/zola/releases/download/v0.15.2/zola-v0.15.2-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "${RUNNER_TEMP}/bin"
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
       - name: Run Zola Site Build & Verify Output
         if: steps.changes.outputs.run_build == 'true'
         env:
