@@ -2,6 +2,11 @@
 
 These rules apply to this workspace and project.
 
+## 📝 Vault Note Authoring
+
+- **Mandatory Skill Check:** Before creating, editing, or rewriting any Obsidian vault note, always read and follow the `obsidian-notes` skill (`.skills/skills/obsidian-notes/obsidian-notes/SKILL.md`).
+- **Voice & Style:** Write direct, concise working notes like an ML engineer explaining a topic at a whiteboard—no filler, no stiff essay phrasing, no repetitive "not X, but Y" AI cadence.
+
 ## 📊 Linear & GitHub Workflow Alignment
 
 - **Linear Task Creation:** Every time the user asks to add something to the todo/tasks list, the agent must immediately check and ensure a corresponding issue is created in Linear (if not already present).
