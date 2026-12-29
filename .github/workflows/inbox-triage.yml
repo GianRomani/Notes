@@ -1,0 +1,42 @@
+name: Inbox Triage Check
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'Inbox/**'
+  schedule:
+    - cron: '0 8 * * 1' # Every Monday at 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inbox-triage:
+    name: Detect Unprocessed Inbox Captures
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: List Pending Inbox Captures
+        run: |
+          if [ ! -d "Inbox" ]; then
+            echo "No Inbox/ directory present. Nothing to triage." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ITEMS=$(find Inbox -maxdepth 2 -type f -name "*.md" | sort)
+          if [ -z "${ITEMS}" ]; then
+            echo "Inbox/ is empty. Nothing to triage." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## Pending Inbox Triage Items"
+            echo ""
+            echo "Run \`clip-to-vault\`, \`paper-ingest\`, or \`obsidian-notes\` on the following captures, then open a PR (automatically validated by \`check_links.py\` and \`check_vault_style.py\`):"
+            echo ""
+            while IFS= read -r item; do
+              echo "- \`${item}\`"
+            done <<< "${ITEMS}"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -7,6 +7,7 @@ on:
     branches: [main, master]
   schedule:
     - cron: '0 0 * * 1' # Runs automatically every Monday at midnight to catch newly discovered CVEs
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -104,3 +105,111 @@ jobs:
         continue-on-error: true
         with:
           sarif_file: trivy-results.sarif
+
+  # ----------------------------------------------------
+  # JOB 4: NOTE QUALITY, LINKS & WEEKLY HYGIENE
+  # ----------------------------------------------------
+  check-note-links:
+    name: Note Quality & Link Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python (Using uv)
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Check Links & Style in Changed Notes (PR)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          uv run python scripts/check_links.py --changed-since "origin/${BASE_REF}"
+          uv run python scripts/check_vault_style.py --changed-since "origin/${BASE_REF}"
+
+      - name: Check Links & Style in Changed Notes (Push)
+        if: github.event_name == 'push'
+        run: |
+          uv run python scripts/check_links.py --changed-since HEAD~1
+          uv run python scripts/check_vault_style.py --changed-since HEAD~1
+
+      - name: Full Vault Link & Hygiene Audit (Scheduled / Manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          uv run python scripts/check_links.py --all
+          uv run python scripts/vault_hygiene.py
+
+  # ----------------------------------------------------
+  # JOB 5: STATIC SITE BUILD SMOKE TEST
+  # ----------------------------------------------------
+  site-build-smoke-test:
+    name: Site Build Smoke Test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'pull_request'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Check if Site Assets Changed
+        id: changes
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] || [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+            echo "run_build=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only HEAD~1 HEAD | grep -Eq '^(custom-site-assets/|netlify\.toml)'; then
+            echo "run_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python (Using uv)
+        if: steps.changes.outputs.run_build == 'true'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Run Zola Site Build & Verify Output
+        if: steps.changes.outputs.run_build == 'true'
+        env:
+          SITE_URL: "https://gianfree-notes.netlify.app"
+          LANDING_PAGE: "README"
+          LANDING_TITLE: "Gianfranco's notes"
+          LANDING_DESCRIPTION: "Notes about things I find interesting"
+          LANDING_BUTTON: "Start here!"
+          SITE_TITLE: "Gianfranco's Notes"
+          REPO_URL: "https://github.com/GianRomani/Notes"
+          TIMEZONE: "Europe/Italy"
+          ZOLA_VERSION: "0.15.2"
+          SORT_BY: "title"
+          SUBSECTION_SYMBOL: "– "
+          SLUGIFY: "y"
+          HOME_GRAPH: "y"
+          PAGE_GRAPH: "y"
+          SIDEBAR_COLLAPSED: "y"
+          ROOT_SECTION_NAME: "main"
+        run: |
+          WORK_DIR="${RUNNER_TEMP}/site-smoke"
+          rm -rf "${WORK_DIR}"
+          mkdir -p "${WORK_DIR}/__obsidian"
+          cp -a . "${WORK_DIR}/__obsidian/"
+          rm -rf "${WORK_DIR}/__obsidian/.git"
+          cd "${WORK_DIR}"
+          git clone --depth 1 https://github.com/ppeetteerrs/obsidian-zola.git __site
+          cp -rf __obsidian/custom-site-assets/* __site/zola/ || true
+          cp -f __obsidian/custom-site-assets/utils.py __site/utils.py || true
+          cp -f __obsidian/custom-site-assets/convert.py __site/convert.py || true
+          rm -rf __obsidian/custom-site-assets __obsidian/Templates __obsidian/templates __obsidian/static __obsidian/design-mockup __obsidian/scripts || true
+          chmod +x __site/run.sh
+          __site/run.sh
+          test -s public/index.html
+          PAGE_COUNT=$(find public -name "*.html" | wc -l)
+          echo "Rendered HTML pages: ${PAGE_COUNT}"
+          test "${PAGE_COUNT}" -gt 100

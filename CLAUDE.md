@@ -56,7 +56,7 @@ See the `obsidian-notes` skill for the full style guide. Key points:
 - **Frontmatter**: `Created: YYYY-MM-DD HH:MM` on line 1, tag type on line 2 (`#note`, `#quicknote`, `#paper`)
 - **Headings**: H2 (`##`) for primary sections, H3 (`###`) for subsections. Never use H1 in the body
 - **Links**: `[[wikilinks]]` for internal cross-references, `[title](URL)` for external sources
-- **Tone**: Academic, third-person, formal vocabulary, no contractions
+- **Tone**: Direct and concise, like an ML engineer's working notes (whiteboard explanation style, no filler or stiff academic padding). Follow `obsidian-notes` for full guidelines
 - **Structure**: Mix of prose paragraphs and bullet points with **bold** key terms
 - **Tags**: `#### Tags` section at the bottom with lowercase, underscore-separated topic tags
 - **References**: `## References` section with numbered `[title](URL)` entries
