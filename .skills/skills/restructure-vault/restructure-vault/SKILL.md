@@ -17,11 +17,12 @@ The skill enforces Gianfranco's folder taxonomy:
 - **NLP & LLMs/**: Language-specific techniques, transformers, fine-tuning, LoRA, PEFT, LLM vulnerabilities
 - **MLOps/**: Deployment pipelines, serving, observability, evaluation, MLflow, Langfuse; subdivided into **Agentic Systems/** and **ML Models Deployment/**
 - **AI Safety/**: LLM security, OWASP Top 10, prompt injection, data poisoning, red teaming, defensive measures
-- **Agentic AI/**: AI agents, multi-agent systems, MCP protocol, RAG, frameworks, architectural patterns
+- **Agentic AI/**: AI agents, harnesses, loops, multi-agent systems, MCP protocol, RAG, frameworks
+- **Software Engineering/**: Architecture & design (`Architecture & Design/`), SDLC, Software Factories, DevOps (`SDLC & Factories/`), SQL, data tools, Python tooling, debugging (`Tools & Data/`)
 - **Cybersecurity/OSCP/**: Penetration testing, vulnerability management, supply chain security, OSCP study materials
 - **Papers/**: Academic paper summaries cross-indexed by topic
 - **Study/OSCP/**: OSCP exam prep, practice notes, lab writeups
-- **Miscellaneous/**: Programming references, interview prep, utilities
+- **Miscellaneous/**: Interviews (including DSA), Switzerland, utilities
 
 ## Capabilities
 

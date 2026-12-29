@@ -114,7 +114,7 @@ In general coding agents, exploration is driven by developer intent (*"add a new
 
 1. **Sink-Oriented Indexing:** Instead of indexing the repository top-down, the security harness creates an inverted index mapping from known dangerous APIs (CWE sinks) outward.
 2. **Call-Graph Inversion:** The harness queries backwards: *"Which public entry points can route untrusted HTTP parameters into this unconstrained memory buffer?"*
-3. **Negative Space Filtering:** As detailed in [[Miscellaneous/Negative Space Architecture]], the harness prioritizes code paths that *lack* validation middleware over paths that already incorporate robust verification gates.
+3. **Negative Space Filtering:** As detailed in [[Negative Space Architecture]], the harness prioritizes code paths that *lack* validation middleware over paths that already incorporate robust verification gates.
 4. **Coupling with Deterministic Verifiers:** Once candidate paths are isolated, the harness avoids speculative reading by immediately dispatching exploit hypotheses to dynamic compiler sanitizers and sandbox execution gates. See [[Agentic Vulnerability Discovery - Eliminating False Positives with Deterministic Verification]].
 
 ---
