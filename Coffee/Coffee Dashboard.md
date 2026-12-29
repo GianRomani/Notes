@@ -51,6 +51,7 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-29 | Rome Filter Tasting (Jardin, Chiroso, Geisha) | Slow - Specialty Coffee & Pastry Lab | Colombia / Anaerobic & Washed | Café Filter / V60 (Rome) | 8 & 7 / 10 | [[Logs/Slow - Rome Filter Tasting\|Slow Rome Tasting]] |
 | 2026-12-27 | Inmaculada Geisha Natural | Sensorio | Colombia / Natural (Geisha) | Café Pour Over (Rome) & Home Bag | 8 / 10 | [[Logs/Sensorio - Inmaculada Geisha Natural\|Inmaculada Geisha]] |
 | 2026-11-21 | Bar Takeover (Spro + Milky) | Rose × Commercial (Matt Winton) | Panama / Colombia (Competition) | Café Tasting | 9 & 10 / 10 | [[Logs/Rose x Commercial - Bar Takeover (Matt Winton)\|Rose × Commercial]] |
 | 2026-11-21 | The Fermentation Project (4×2) | Zeff Coffee + Friend's Roaster | Same-lot 4-process experiment | Home Cupping (Favs: #2 & #3) | Cupping | [[Logs/The Fermentation Project - Home Cupping\|Fermentation Project]] |

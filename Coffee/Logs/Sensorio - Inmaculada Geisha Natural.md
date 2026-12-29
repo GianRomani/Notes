@@ -33,6 +33,7 @@ Created: 2026-12-27 17:18
 
 ## See Also
 - [[Coffee Dashboard]]
+- [[Coffee/Logs/Slow - Rome Filter Tasting|Slow — Rome Filter Tasting]]
 - [[Coffee/Recipes/Hoffmann V60|Hoffmann V60 Technique]]
 - [[Coffee/Recipes/Origami Pour Over|Origami Pour Over Recipe]]
 - [[Coffee/Theory/Flavours & Sensory|Flavours & Sensory]]
