@@ -38,7 +38,7 @@ To implement the **Build to Delete** mindset:
 ## Related Notes
 * [[Agentic SDLC]]
 * [[Local Coding Agent Runtime Security and Sandboxing]]
-* [[Miscellaneous/Negative Space Architecture]]
+* [[Negative Space Architecture]]
 * [[Negative Space and Disposability across Domains]]
 
 #### Tags

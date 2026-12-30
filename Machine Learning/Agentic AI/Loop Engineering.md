@@ -66,7 +66,7 @@ Loop engineering reframes the human role once more: from prompt author, to conte
 
 ## Related Topics
 
-[[Harness Engineering]], [[Building an Agent Harness from Scratch]], [[Harness Middleware Techniques]], [[Research-Plan-Implement Loop]], [[Atelier (Agent Harness)]], [[HarnessX (Harness Foundry)]], [[Harness Engineering Resources]], [[Meta-Harness - End-to-End Optimization of Model Harnesses]], [[Self-Harness - Harnesses That Improve Themselves]], [[AI Agents]], [[Context Constraints for AI Agents]], [[Agentic AI Frameworks]], [[MCP Protocol]]
+[[Software Factories]], [[Agentic SDLC]], [[Harness Engineering]], [[Building an Agent Harness from Scratch]], [[Harness Middleware Techniques]], [[Research-Plan-Implement Loop]], [[Atelier (Agent Harness)]], [[HarnessX (Harness Foundry)]], [[Harness Engineering Resources]], [[Meta-Harness - End-to-End Optimization of Model Harnesses]], [[Self-Harness - Harnesses That Improve Themselves]], [[AI Agents]], [[Context Constraints for AI Agents]], [[Agentic AI Frameworks]], [[MCP Protocol]]
 
 #### Tags
 #loop_engineering #harness_engineering #agentic_ai #ai_agents #agent_harness #context_engineering #mlops #llm_tooling

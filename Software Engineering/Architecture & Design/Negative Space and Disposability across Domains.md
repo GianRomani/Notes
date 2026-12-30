@@ -28,7 +28,7 @@ In Japanese aesthetics, **Ma** refers to the artistic and philosophical concept 
 
 ## Related Notes
 * [[Build to Delete]]
-* [[Miscellaneous/Negative Space Architecture]]
+* [[Negative Space Architecture]]
 
 #### Tags
 #philosophy #design #architecture

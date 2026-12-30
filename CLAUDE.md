@@ -16,9 +16,10 @@ The vault covers:
 - **AI Safety & Security** — LLM vulnerabilities (prompt injection, data poisoning, model theft), OWASP Top 10 for LLMs, red teaming, defensive measures, and the evolving threat landscape for AI-based applications
 - **MLOps** — model deployment, training pipelines, serving infrastructure, LLM observability, evaluation, and production tooling (MLflow, Langfuse)
 - **Cybersecurity** — Secure SDLC, threat modeling, penetration testing, vulnerability management, supply chain security, and OSCP-related notes
-- **Agentic AI** — AI agents, multi-agent systems, agentic frameworks, MCP protocol, RAG, architectural patterns (hexagonal architecture, task capsule)
+- **Agentic AI** — AI agents, multi-agent systems, agent harnesses, loop engineering, MCP protocol, RAG, frameworks
+- **Software Engineering** — software architecture & design patterns, SDLC & Software Factories, DevOps, SQL, data tools, Python tooling, debugging
 - **Papers** — summaries and notes on academic papers across the topics above
-- **Miscellaneous** — programming notes, interview prep, and other reference material
+- **Miscellaneous** — interview prep (including DSA), Switzerland notes, and other reference material
 
 ## Structure
 
@@ -38,13 +39,17 @@ The vault covers:
 │   │   └── Machine Translation/
 │   ├── Recommender Systems/
 │   └── Unsupervised/       # Clustering, topic modelling, thesis work
+├── Software Engineering/
+│   ├── Architecture & Design/  # Hexagonal architecture, Build to Delete, Negative Space
+│   ├── SDLC & Factories/       # Agentic SDLC, Software Factories, DevOps
+│   └── Tools & Data/           # SQL, Spark, Python packaging/tooling, Debugging
 ├── Cybersecurity/
 │   └── OSCP/
 ├── Papers/                 # Paper summaries organized by topic
 ├── Study/                  # Study artefacts: flashcards, scenarios, exam prep
 │   └── OSCP/               # OSCP-specific flashcards and practice scenarios
 ├── Inbox/                  # Raw ideas, links, unprocessed thoughts — triage into proper notes
-├── Miscellaneous/          # Programming, interviews, other
+├── Miscellaneous/          # Interviews (including DSA), Switzerland, other
 ├── Templates/              # Note templates (#note, #quicknote, #paper)
 └── Attachments/            # Images and other media
 ```
@@ -56,7 +61,7 @@ See the `obsidian-notes` skill for the full style guide. Key points:
 - **Frontmatter**: `Created: YYYY-MM-DD HH:MM` on line 1, tag type on line 2 (`#note`, `#quicknote`, `#paper`)
 - **Headings**: H2 (`##`) for primary sections, H3 (`###`) for subsections. Never use H1 in the body
 - **Links**: `[[wikilinks]]` for internal cross-references, `[title](URL)` for external sources
-- **Tone**: Academic, third-person, formal vocabulary, no contractions
+- **Tone**: Direct and concise, like an ML engineer's working notes (whiteboard explanation style, no filler or stiff academic padding). Follow `obsidian-notes` for full guidelines
 - **Structure**: Mix of prose paragraphs and bullet points with **bold** key terms
 - **Tags**: `#### Tags` section at the bottom with lowercase, underscore-separated topic tags
 - **References**: `## References` section with numbered `[title](URL)` entries

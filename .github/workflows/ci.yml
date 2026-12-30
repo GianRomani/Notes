@@ -7,11 +7,10 @@ on:
     branches: [main, master]
   schedule:
     - cron: '0 0 * * 1' # Runs automatically every Monday at midnight to catch newly discovered CVEs
+  workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read # Required by upload-sarif to fetch workflow run info
-  security-events: write # Required to upload findings to GitHub's Security Tab
 
 jobs:
   # ----------------------------------------------------
@@ -25,10 +24,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Lint GitHub Workflows (Prevents runner vulnerabilities)
-        uses: devops-actions/actionlint@ec02b36684b2f574f1d219ad0a43b082e46bf3e4 # v0.1.13
+        uses: devops-actions/actionlint@1127887bc5b38beddaafc906b5f293430ef6d255 # v2.0.1
 
       - name: Set up Python (Using uv for ultra-fast package caching)
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           python-version: "3.12"
@@ -53,17 +52,21 @@ jobs:
   semgrep-sast:
     name: Semgrep SAST
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
     container:
-      image: semgrep/semgrep:latest
+      image: semgrep/semgrep:1.190.0
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Semgrep Scan
-        run: semgrep scan --config auto --sarif --output=semgrep-results.sarif .
+        run: semgrep scan --config p/default --metrics=off --error --sarif-output=semgrep-results.sarif .
 
       - name: Upload Semgrep results to GitHub Security
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         with:
@@ -75,16 +78,22 @@ jobs:
   trivy-sca:
     name: Trivy Dependency & Security Scan
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Pinned securely to v0.36.0 commit SHA to mitigate CVE-2026-33634
-      - name: Run Trivy File System Scanner (Console Output)
+      - name: Run Trivy File System Scanner (Console - Vulns, Misconfig, Secrets)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'fs'
+          scanners: 'vuln,misconfig,secret'
           ignore-unfixed: true
+          exit-code: '1'
           format: 'table'
           severity: 'CRITICAL,HIGH'
 
@@ -93,14 +102,152 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         with:
           scan-type: 'fs'
+          scanners: 'vuln,misconfig,secret'
           ignore-unfixed: true
           format: 'sarif'
           output: 'trivy-results.sarif'
           severity: 'CRITICAL,HIGH'
 
       - name: Upload Trivy results to GitHub Security
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         with:
           sarif_file: trivy-results.sarif
+
+  # ----------------------------------------------------
+  # JOB 4: NOTE QUALITY, LINKS & WEEKLY HYGIENE
+  # ----------------------------------------------------
+  check-note-links:
+    name: Note Quality & Link Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python (Using uv)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Check Links & Style in Changed Notes (PR)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          uv run python scripts/check_links.py --changed-since "origin/${BASE_REF}"
+          uv run python scripts/check_vault_style.py --changed-since "origin/${BASE_REF}"
+
+      - name: Check Links & Style in Changed Notes (Push)
+        if: github.event_name == 'push'
+        run: |
+          uv run python scripts/check_links.py --changed-since HEAD~1
+          uv run python scripts/check_vault_style.py --changed-since HEAD~1
+
+      - name: Full Vault Link & Hygiene Audit (Scheduled / Manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          uv run python scripts/check_links.py --all
+          uv run python scripts/vault_hygiene.py
+
+  # ----------------------------------------------------
+  # JOB 5: STATIC SITE BUILD SMOKE TEST
+  # ----------------------------------------------------
+  site-build-smoke-test:
+    name: Site Build Smoke Test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'pull_request'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check if Site Assets Changed
+        id: changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] || [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+            echo "run_build=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "origin/${BASE_REF}...HEAD" | grep -Eq '^(custom-site-assets/|netlify\.toml)'; then
+            echo "run_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python (Using uv)
+        if: steps.changes.outputs.run_build == 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install Zola 0.15.2
+        if: steps.changes.outputs.run_build == 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/bin"
+          curl -sSfL "https://github.com/getzola/zola/releases/download/v0.15.2/zola-v0.15.2-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "${RUNNER_TEMP}/bin"
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
+      - name: Run Zola Site Build & Verify Output
+        if: steps.changes.outputs.run_build == 'true'
+        env:
+          SITE_URL: "https://gianfree-notes.netlify.app"
+          LANDING_PAGE: "README"
+          LANDING_TITLE: "Gianfranco's notes"
+          LANDING_DESCRIPTION: "Notes about things I find interesting"
+          LANDING_BUTTON: "Start here!"
+          SITE_TITLE: "Gianfranco's Notes"
+          REPO_URL: "https://github.com/GianRomani/Notes"
+          TIMEZONE: "Europe/Italy"
+          ZOLA_VERSION: "0.15.2"
+          SORT_BY: "title"
+          SUBSECTION_SYMBOL: "– "
+          SLUGIFY: "y"
+          HOME_GRAPH: "y"
+          PAGE_GRAPH: "y"
+          SIDEBAR_COLLAPSED: "y"
+          ROOT_SECTION_NAME: "main"
+        run: |
+          WORK_DIR="${RUNNER_TEMP}/site-smoke"
+          rm -rf "${WORK_DIR}"
+          mkdir -p "${WORK_DIR}/__obsidian"
+          cp -a . "${WORK_DIR}/__obsidian/"
+          rm -rf "${WORK_DIR}/__obsidian/.git"
+          cd "${WORK_DIR}"
+          git clone --depth 1 https://github.com/ppeetteerrs/obsidian-zola.git __site
+          cp -rf __obsidian/custom-site-assets/* __site/zola/ || true
+          cp -f __obsidian/custom-site-assets/utils.py __site/utils.py || true
+          cp -f __obsidian/custom-site-assets/convert.py __site/convert.py || true
+          rm -rf __obsidian/custom-site-assets __obsidian/Templates __obsidian/templates __obsidian/static __obsidian/design-mockup __obsidian/scripts || true
+          chmod +x __site/run.sh
+          __site/run.sh
+          test -s public/index.html
+          PAGE_COUNT=$(find public -name "*.html" | wc -l)
+          echo "Rendered HTML pages: ${PAGE_COUNT}"
+          test "${PAGE_COUNT}" -gt 100
+
+  # ----------------------------------------------------
+  # JOB 6: AGENTSHIELD CONFIG SECURITY AUDIT (Non-blocking)
+  # ----------------------------------------------------
+  agentshield-audit:
+    name: AgentShield Config Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Run AgentShield Scan (Pinned npm release)
+        continue-on-error: true
+        run: npx --yes ecc-agentshield@1.6.0 scan --path . --min-severity high --format text

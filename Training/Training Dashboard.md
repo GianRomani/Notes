@@ -21,6 +21,7 @@ Central hub for swimming technique and training methodology, gym strength and co
 ### Technique & Biomechanics
 
 - [[Swimming/Technique/Swimming Technique Overview|Swimming Technique Overview]] _(Coming soon)_
+- [[Swimming/Technique/Swimming Drills Library|Swimming Drills Library]]
 
 ### Training Methodology & Set Design
 
@@ -28,7 +29,7 @@ Central hub for swimming technique and training methodology, gym strength and co
 
 ### Workout Library
 
-- [[Swimming/Workouts/Weekend Swim Workouts|Weekend Swim Workouts]] _(Coming soon)_
+- [[Swimming/Workouts/Weekend Swim Workouts|Weekend Swim Workouts]]
 
 ---
 

@@ -164,7 +164,7 @@ Amazon targeted enterprise technical debt by deploying multi-step transformation
 
 ## Related Topics
 
-[[Local Coding Agent Runtime Security and Sandboxing]], [[Harness Engineering]], [[Loop Engineering]], [[Research-Plan-Implement Loop]], [[Plan Annotation Cycle]], [[Evaluating AGENTS.md - Are Repository-Level Context Files Helpful for Coding Agents]], [[Context Constraints for AI Agents]], [[Codebase Exploration Strategies for AI Agents]], [[Build to Delete]], [[MCP Protocol]], [[Multi-Agent Systems]], [[Prompts as Infrastructure]], [[Task Capsule Pattern]], [[Secure SDLC]], [[Static Code Analysis]], [[Supply Chain Security]]
+[[Software Factories]], [[Building a Software Factory]], [[Local Coding Agent Runtime Security and Sandboxing]], [[Harness Engineering]], [[Loop Engineering]], [[Research-Plan-Implement Loop]], [[Plan Annotation Cycle]], [[Evaluating AGENTS.md - Are Repository-Level Context Files Helpful for Coding Agents]], [[Context Constraints for AI Agents]], [[Codebase Exploration Strategies for AI Agents]], [[Build to Delete]], [[MCP Protocol]], [[Multi-Agent Systems]], [[Prompts as Infrastructure]], [[Task Capsule Pattern]], [[Secure SDLC]], [[Static Code Analysis]], [[Supply Chain Security]]
 
 #### Tags
 #agentic_ai #sdlc #software_engineering #harness_engineering #coding_agents #context_engineering #mlops #devsecops

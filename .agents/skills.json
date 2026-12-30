@@ -1,0 +1,25 @@
+{
+  "entries": [
+    { "path": ".skills/skills/clip-to-vault" },
+    { "path": ".skills/skills/connect-ideas" },
+    { "path": ".skills/skills/content-generation" },
+    { "path": ".skills/skills/cross-domain-connector" },
+    { "path": ".skills/skills/devils-advocate" },
+    { "path": ".skills/skills/diagram-generator" },
+    { "path": ".skills/skills/elaborate" },
+    { "path": ".skills/skills/feynman-explainer" },
+    { "path": ".skills/skills/flashcard-generator" },
+    { "path": ".skills/skills/interview-prep" },
+    { "path": ".skills/skills/knowledge-gap-finder" },
+    { "path": ".skills/skills/literature-map" },
+    { "path": ".skills/skills/moc-generator" },
+    { "path": ".skills/skills/note-health-check" },
+    { "path": ".skills/skills/obsidian-notes" },
+    { "path": ".skills/skills/oscp-scenarios" },
+    { "path": ".skills/skills/paper-ingest" },
+    { "path": ".skills/skills/raindrop-cite" },
+    { "path": ".skills/skills/restructure-vault" },
+    { "path": ".skills/skills/search-online" },
+    { "path": ".skills/skills/summarize-note" }
+  ]
+}
