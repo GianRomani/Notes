@@ -206,7 +206,8 @@ def inspect_files(
 
         for match in WIKILINK_RE.finditer(text):
             is_embed = bool(match.group(1))
-            target = match.group(2).strip()
+            # Obsidian escapes the alias pipe inside Markdown tables as `[[Target\|Alias]]`.
+            target = match.group(2).rstrip("\\").strip()
             if not target:
                 continue
             wikilink_count += 1
