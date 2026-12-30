@@ -7,6 +7,10 @@ These rules apply to this workspace and project.
 - **Mandatory Skill Check:** Before creating, editing, or rewriting any Obsidian vault note, always read and follow the `obsidian-notes` skill (`.skills/skills/obsidian-notes/obsidian-notes/SKILL.md`).
 - **Voice & Style:** Write direct, concise working notes like an ML engineer explaining a topic at a whiteboard—no filler, no stiff essay phrasing, no repetitive "not X, but Y" AI cadence.
 
+## ☕ Coffee Logging Workflow
+
+- **Ask for Missing Fields on the Spot:** Whenever the user adds or logs a new coffee (`Coffee/Logs/`), inspect the provided photos/notes against `Templates/Coffee Profile Template.md` and immediately ask directly about any missing core or optional fields (tasted date, bag weight, rest days, roast style, numeric `/10` rating, would rebuy, funk 1–5, note accuracy 1–5, acidity/mouthfeel, milk verdict, dial-in difficulty, winning method, tasted with, one-line verdict) so the user can fill them in on the spot rather than forgetting later. Omit any optional fields the user skips.
+
 ## 📊 Linear & GitHub Workflow Alignment
 
 - **Linear Task Creation:** Every time the user asks to add something to the todo/tasks list, the agent must immediately check and ensure a corresponding issue is created in Linear (if not already present).

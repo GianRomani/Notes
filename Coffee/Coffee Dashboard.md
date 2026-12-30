@@ -46,6 +46,11 @@ Central hub for specialty coffee agronomy, roasting science, sensory analysis, b
 
 ---
 
+## Year in Review
+- [[2026 Coffee Wrapped|2026 Coffee Wrapped (Sherbet Lightning Rider)]]
+
+---
+
 ## Coffee Logs
 
 Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Profile Template` when logging beans from bag photos and tasting notes).
