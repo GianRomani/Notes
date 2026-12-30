@@ -11,8 +11,6 @@ on:
 
 permissions:
   contents: read
-  actions: read # Required by upload-sarif to fetch workflow run info
-  security-events: write # Required to upload findings to GitHub's Security Tab
 
 jobs:
   # ----------------------------------------------------
@@ -54,14 +52,18 @@ jobs:
   semgrep-sast:
     name: Semgrep SAST
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
     container:
-      image: semgrep/semgrep:latest
+      image: semgrep/semgrep:1.190.0
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Semgrep Scan
-        run: semgrep scan --config auto --sarif --output=semgrep-results.sarif .
+        run: semgrep scan --config p/default --metrics=off --error --sarif-output=semgrep-results.sarif .
 
       - name: Upload Semgrep results to GitHub Security
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
@@ -76,16 +78,22 @@ jobs:
   trivy-sca:
     name: Trivy Dependency & Security Scan
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Pinned securely to v0.36.0 commit SHA to mitigate CVE-2026-33634
-      - name: Run Trivy File System Scanner (Console Output)
+      - name: Run Trivy File System Scanner (Console - Vulns, Misconfig, Secrets)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'fs'
+          scanners: 'vuln,misconfig,secret'
           ignore-unfixed: true
+          exit-code: '1'
           format: 'table'
           severity: 'CRITICAL,HIGH'
 
@@ -94,6 +102,7 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         with:
           scan-type: 'fs'
+          scanners: 'vuln,misconfig,secret'
           ignore-unfixed: true
           format: 'sarif'
           output: 'trivy-results.sarif'
@@ -223,3 +232,22 @@ jobs:
           PAGE_COUNT=$(find public -name "*.html" | wc -l)
           echo "Rendered HTML pages: ${PAGE_COUNT}"
           test "${PAGE_COUNT}" -gt 100
+
+  # ----------------------------------------------------
+  # JOB 6: AGENTSHIELD CONFIG SECURITY AUDIT (Non-blocking)
+  # ----------------------------------------------------
+  agentshield-audit:
+    name: AgentShield Config Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Run AgentShield Scan (Pinned npm release)
+        continue-on-error: true
+        run: npx --yes ecc-agentshield@1.6.0 scan --path . --min-severity high --format text
