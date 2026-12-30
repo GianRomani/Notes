@@ -2,6 +2,9 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/workspace
+.obsidian/community-plugins.json
+.obsidian/plugins/
+.obsidian/themes/
 
 # macOS
 .DS_Store
