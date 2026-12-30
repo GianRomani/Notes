@@ -27,7 +27,7 @@ Central hub for specialty coffee agronomy, roasting science, sensory analysis, b
 
 ## Brewing Gear & Reference Settings
 
-| Equipment | Role | Espresso | AeroPress | V60 (Conical) | Origami (Wave / Conical) |
+| Equipment | Role | Espresso | AeroPress | V60 01 (Conical) | Origami M (02 Conical / Kalita 185 Wave) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **La Marzocco Linea Mini R** | Espresso Machine | 58mm / 9 bar / PID + Pre-infusion | — | — | — |
 | **Varia VS6** | Single-Dose Grinder (Variable RPM) | 1.1–2.5 (900–1400 RPM) | 6.0–8.0 (600–1000 RPM) | 6.5–8.5 (600–900 RPM) | 6.5–8.5 (600–900 RPM) |
@@ -54,6 +54,8 @@ Coffee tasting and dial-in logs live in `Coffee/Logs/` (created from `Coffee Pro
 
 | Date | Coffee | Roaster | Origin / Process | Best Method & Setting | Rating | Profile Link |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 2026-12-29 | Rome Filter Tasting (Jardin, Chiroso, Geisha) | Slow - Specialty Coffee & Pastry Lab | Colombia / Anaerobic & Washed | Café Filter / V60 (Rome) | 8 & 7 / 10 | [[Logs/Slow - Rome Filter Tasting\|Slow Rome Tasting]] |
+| 2026-12-27 | Inmaculada Geisha Natural | Sensorio | Colombia / Natural (Geisha) | Café Pour Over (Rome) & Home Bag | 8 / 10 | [[Logs/Sensorio - Inmaculada Geisha Natural\|Inmaculada Geisha]] |
 | 2026-12-11 | Dream Logic | Sunrise Frequencies | Uganda / SL 28 (Washed) | Linea Mini R (18g + screen, 92°C) + VS6 (0.9, 1100 RPM, 45g/33s) | 7.5 / 10 | [[Logs/Sunrise Frequencies - Dream Logic\|Dream Logic]] |
 | 2026-12-08 | Macaron | DAK Coffee Roasters | Colombia / Red Bourbon (Adv. Anaerobic Natural — Filter) | Linea Mini R (17g + screen, 94°C?) + VS6 (1.1, 1000 RPM, 42–46g/25–27s) | 9 / 10 | [[Logs/DAK - Macaron\|Macaron]] |
 | 2026-12-06 | Papayo | Coffee Space | Colombia / Papayo (Natural, Med-Light) | Linea Mini R (17g + puck screen, 91°C) + VS6 (1.6, 800–900 RPM, 51g/29s) | 7+ / 10 | [[Logs/Coffee Space - Papayo\|Papayo]] |

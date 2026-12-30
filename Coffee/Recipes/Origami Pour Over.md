@@ -7,10 +7,10 @@ The **Origami Dripper** is a versatile porcelain or resin brewer featuring 20 de
 
 ## Equipment & Baseline Parameters
 
-- **Brewer:** Origami Dripper (S or M)
+- **Brewer:** Origami Dripper M
 - **Filter Options:**
-  - **Conical Filter (V60 / Cafec Abaca):** High bypass air channels between flutes $\rightarrow$ faster flow, vibrant acidity, floral clarity.
-  - **Flat-Bottom Wave Filter (Kalita 155 / 185):** Hugs the 20 ribs closely $\rightarrow$ restricted bypass, more uniform bed depth, enhanced sweetness and rounder body.
+  - **Conical Filter (V60 02 / Cafec Abaca 02):** High bypass air channels between flutes $\rightarrow$ faster flow, vibrant acidity, floral clarity.
+  - **Flat-Bottom Wave Filter (Kalita 185):** Hugs the 20 ribs closely $\rightarrow$ restricted bypass, more uniform bed depth, enhanced sweetness and rounder body.
 - **Grinder & Baseline Setting:**
   - **Timemore Chestnut C3S Pro:** 14–16 clicks (Conical filter: 13–15 clicks; Wave filter: 15–16 clicks)
 - **Dose ($D$):** 15.0g
