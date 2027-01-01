@@ -1,7 +1,7 @@
 Created: 2027-01-01 15:18
 #note
 
-Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The hierarchy is **Japanese / Japandi architecture** (calm wood-and-stone shell, daylight, greenery, water) paired with **Mid-Century / Scandinavian furniture** and selective cross-style details—such as a low-slung modular sofa that can act as a controlled color accent. Part of [[Interior Design & Architecture Fundamentals]].
+Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The hierarchy is **Japanese / Japandi architecture** (calm wood-and-stone shell, daylight, greenery, water) paired with **Mid-Century / Scandinavian furniture** and selective cross-style details, such as a low-slung modular sofa that can act as a controlled color accent. Part of [[Interior Design & Architecture Fundamentals]].
 
 ![[personal_taste_palette.jpg]]
 
@@ -66,13 +66,13 @@ Balances architectural aspiration with achievable, high-leverage apartment upgra
 Core invariants, value philosophy, and room-by-room criteria are translated into an actionable blueprint in [[Apartment Design Spec]]. Together, these two notes serve as a structured preference ontology (materials, proportions, lighting, and anti-patterns) for evaluating spaces, furniture, and design references.
 
 ## References
-1. [RhytHm Architects — Osaka ("kitchen like furniture")](https://rhythm-archi.com/)
+1. [RhytHm Architects: Osaka ("kitchen like furniture")](https://rhythm-archi.com/)
 2. [RhytHm Architects (Instagram)](https://www.instagram.com/rhythm.architects.jp/)
-3. [Kiro Studio — Nagori, Singapore (Instagram)](https://www.instagram.com/kirostudio.co/)
-4. [Slowboat Atelier — Jeju concrete & ocean view (Instagram)](https://www.instagram.com/slowboat_atelier/)
-5. [GMGA Architetti — Casa Terme, Rome](https://www.gmga.it/)
-6. [Spazi Belli — Italian architecture tours (Instagram)](https://www.instagram.com/spazibelli/)
-7. [Your Brick Loft — Toronto brick & warm light (Instagram)](https://www.instagram.com/yourbrickloft/)
+3. [Kiro Studio: Nagori, Singapore (Instagram)](https://www.instagram.com/kirostudio.co/)
+4. [Slowboat Atelier: Jeju concrete & ocean view (Instagram)](https://www.instagram.com/slowboat_atelier/)
+5. [GMGA Architetti: Casa Terme, Rome](https://www.gmga.it/)
+6. [Spazi Belli: Italian architecture tours (Instagram)](https://www.instagram.com/spazibelli/)
+7. [Your Brick Loft: Toronto brick & warm light (Instagram)](https://www.instagram.com/yourbrickloft/)
 
 #### Tags
 #interior_design #architecture #taste_profile #biophilic_design #lighting

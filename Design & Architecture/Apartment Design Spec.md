@@ -59,6 +59,18 @@ Spending follows **daily-use and ritual value**, not luxury branding:
 - **Rental now:** Coordinated waffle-linen towels in muted sage/sand/sea-blue, stoneware soap/tray set, small stool or humidity-loving plant, portable warm rechargeable lamp for evening showers.
 - **Future home:** Blue-green zellige shower tiles, warm brass fixtures, shower controls mounted opposite the showerhead, recessed warm niche lighting.
 
+### 7. Dining Zone
+- **Practical:** Comfortable seating for daily meals and hosting, easy-to-clean table surface, unobstructed chairs pulling out (75–90 cm clearance), focused overhead light without glare.
+- **Stylistic:** **Rectilinear oak dining table** paired with **organic-curved Mid-Century / Scandinavian wooden chairs** (visual contrast between crisp table geometry and sculpted chair backs), anchored by a single warm sculptural pendant lamp (paper Akari lantern or warm-diffused dome at 2700K, dimmed in the evening).
+- **Rental now:** Compact solid/veneer oak table, mix of 2–4 curved wooden dining chairs, dimmable warm pendant centered over the table (or swagged from existing ceiling point).
+- **Future home:** Generous oak dining table positioned along a window or garden sightline, seamless flow from kitchen island.
+
+### 8. Entryway / Hallway
+- **Practical:** Frictionless drop zone for shoes, coats, bags, and keys without visual clutter spilling into the living space (strict 80% closed storage).
+- **Stylistic:** Curated first sightline—slim closed oak shoe/coat cabinet, small **walnut catch-all tray** for keys/wallet, frameless or thin brass-framed mirror to bounce daylight, and one low-glare warm welcome lamp (2200K–2700K) on a timer or smart plug.
+- **Rental now:** Slim wall-mounted or narrow freestanding closed shoe cabinet, brass coat hooks, leaning or hung mirror, rechargeable or plug-in mini globe lamp.
+- **Future home:** Built-in flush oak coat closet, recessed bench with hidden shoe drawers, warm architectural wall sconce.
+
 ## References
 1. [[Personal Taste Profile]]
 2. [[Interior Design & Architecture Fundamentals]]
