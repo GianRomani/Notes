@@ -1,7 +1,7 @@
 Created: 2027-01-01 15:18
 #note
 
-Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The core direction is **Warm Industrial × Japanese/Korean Craft × Mid-Century Soul**: an honest, calm wood-and-stone base brought to life by natural daylight, greenery, water references, warm sculptural lighting, and 1–2 intentional accent pops. Part of [[Interior Design & Architecture Fundamentals]].
+Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The hierarchy is **Japanese / Japandi architecture** (calm wood-and-stone shell, daylight, greenery, water) paired with **Mid-Century / Scandinavian furniture** and selective cross-style details—such as a low-slung modular sofa that can act as a controlled color accent. Part of [[Interior Design & Architecture Fundamentals]].
 
 ![[personal_taste_palette.jpg]]
 
@@ -25,11 +25,11 @@ graph TD
 
 ## Furniture Silhouette Mix
 
-Combines three eras intentionally so the room feels neither rigid nor sloppy:
+Combines three eras with a clear role for each, keeping the architectural base calm (Japandi) while Mid-Century/Scandinavian furniture drives daily warmth:
 
-- **Sofa (Low-Slung Modular / 1970s Italian):** Deep, relaxed, floor-hugging woven-fabric lounge seating as the soft horizontal anchor (in the spirit of *Camaleonda* or *Togo*).
-- **Tables, desks & storage (Rectilinear / Japanese & Bauhaus):** Crisp straight lines and exposed oak joinery that keep the architecture disciplined and calm.
-- **Accent chairs & lamps (Organic Curves / Mid-Century):** Curved timber armrests, tapered legs, and rounded glass/ceramic forms that soften the rectilinear geometry.
+- **Sofa (Low-Slung Modular / 1970s Italian):** Deep, relaxed, floor-hugging woven-fabric lounge seating (in the spirit of *Camaleonda* or *Togo*). Beyond comfort, the sofa is a prime candidate to carry one of the room's intentional **color accents** (e.g., muted sea-blue, sage, terracotta, or ochre) against the calm Japandi base.
+- **Tables, desks & storage (Rectilinear / Japanese & Scandi):** Crisp straight lines and exposed oak joinery that keep the room disciplined and serene.
+- **Accent chairs & lamps (Organic Curves / Mid-Century & Scandinavian):** Curved timber armrests, tapered legs, and rounded glass/ceramic forms that soften straight architectural lines.
 
 ## Material & Color Palette
 
