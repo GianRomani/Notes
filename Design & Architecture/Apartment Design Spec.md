@@ -1,7 +1,7 @@
 Created: 2027-01-01 15:38
 #note
 
-Actionable dual-track design specification translating [[Personal Taste Profile]] and [[Interior Design & Architecture Fundamentals]] into concrete decisions for a current Swiss rental apartment (portable, non-destructive upgrades) and a future home wishlist. Every zone maps practical daily needs directly onto material, lighting, and spatial choices.
+Actionable dual-track design specification translating [[Personal Taste Profile]] and [[Interior Design & Architecture Fundamentals]] into concrete decisions for a rental apartment (portable, non-destructive upgrades) and a future home wishlist. Every zone maps practical daily needs directly onto material, lighting, and spatial choices.
 
 ## Global Design Constants (Invariants)
 
@@ -17,7 +17,7 @@ Actionable dual-track design specification translating [[Personal Taste Profile]
 Spending follows **daily-use and ritual value**, not luxury branding:
 
 - **Invest (high daily ROI):** Daily-ritual tools and craft (espresso setup / dream La Marzocco, handmade stoneware mugs), portable warm lighting, ergonomic workspace, and a comfortable woven-fabric/linen sofa.
-- **Keep lean (value-smart):** Passive surfaces where high markups add little utility—e.g., natural wool/cotton flatweave rugs at sensible mid-range prices rather than CHF 1k+ designer rugs, and standard closed-storage frames.
+- **Keep lean (value-smart):** Passive surfaces where high markups add little utility—e.g., sensible mid-range natural wool/cotton flatweave rugs rather than luxury designer rugs, and standard closed-storage frames.
 - **Micro-DIY (apartment-friendly, minimal tools):** Small-footprint projects requiring no workshop (pre-cut birch ply panels on IKEA `HYLLIS`, `EKET` on casters, `FADO` smart-bulb hacks, shoji paper lamp assembly, glass-block ambient light).
 
 ## Zone-by-Zone Spec (Practical × Stylistic Merge)
@@ -57,14 +57,6 @@ Spending follows **daily-use and ritual value**, not luxury branding:
 - **Stylistic:** Tactile **water zone**—sea-blue/sage ceramic or zellige accents, warm brass hardware/hooks, natural waffle linen towels, small stone/ceramic dispenser vessels, warm low-level evening light.
 - **Rental now:** Coordinated waffle-linen towels in muted sage/sand/sea-blue, stoneware soap/tray set, small stool or humidity-loving plant, portable warm rechargeable lamp for evening showers.
 - **Future home:** Blue-green zellige shower tiles, warm brass fixtures, shower controls mounted opposite the showerhead, recessed warm niche lighting.
-
-## Current Apartment Audit (Pending Tour)
-
-To be populated after reviewing the apartment walkthrough video:
-- Floor wood tone and wall finish baseline
-- Window orientation, daylight quality, and outside view (*shakkei* opportunities)
-- Existing furniture inventory (keep vs. upgrade vs. replace)
-- Highest-ROI quick wins for the first 30 days (lighting, greenery, storage, coffee corner)
 
 ## References
 1. [[Personal Taste Profile]]

@@ -51,11 +51,9 @@ Balances architectural aspiration with achievable, high-leverage apartment upgra
 - Cold 4000K+ overhead lighting in living/sleeping zones.
 - Heavy all-over color blocking (admired in editorial tours, too noisy for daily living).
 
-## Open Spec Gaps (To Define Next)
+## Applying This Profile
 
-Core invariants, budget philosophy, and all six room zones are now captured in [[Apartment Design Spec]]. Remaining open item:
-
-- **Current apartment audit:** Map existing floors, window orientation, views, and furniture inventory from the upcoming apartment walkthrough video.
+Core invariants, value philosophy, and room-by-room criteria are translated into an actionable blueprint in [[Apartment Design Spec]]. Together, these two notes serve as a structured preference ontology (materials, proportions, lighting, and anti-patterns) for evaluating spaces, furniture, and design references.
 
 ## References
 1. [Rhythm Architects (Osaka)](https://www.instagram.com/rhythm.architects.jp/)
