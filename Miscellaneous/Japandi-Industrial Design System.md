@@ -1,7 +1,7 @@
 Created: 2026-06-19 22:12
 #quicknote
 
-This note outlines the visual philosophy behind the custom design of my notes vault. The style fuses the organic, minimalist principles of **Japandi** (Japanese-Scandinavian) aesthetic with the structural clarity of **Industrial design**, highlighted by **Sicily Cyan** accents. It is designed to be a calm, high-focus cognitive environment for my research.
+This note outlines the visual philosophy behind the custom design of my notes vault. The style fuses the organic, minimalist principles of **Japandi** (Japanese-Scandinavian) aesthetic with the structural clarity of **Industrial design**, highlighted by **Sicily Cyan** accents. It is designed to be a calm, high-focus cognitive environment for my research. For the broader spatial and material principles behind these choices, see [[Interior Design & Architecture Fundamentals]].
 
 ## Core Design Elements
 
@@ -16,7 +16,7 @@ This note outlines the visual philosophy behind the custom design of my notes va
 This environment directly reflects my journey, my work, and my approach to knowledge:
 
 *   **My Journey (Sicily ➔ Rome ➔ Zurich)**: I used to live in Sicily, then Rome, and now I live in Zurich. The **Sicily Cyan** accents bring a trace of the Mediterranean sea and summer light into the quiet, structured Swiss environment where I work (Zug).
-*   **Engineering Rigour**: The concrete-toned cards and clean dashed borders reflect my daily work as a Senior ML Engineer in Cybersecurity. Deploying robust [[MLOps]] pipelines and securing AI models requires structural integrity, clean interfaces, and material honesty.
+*   **Engineering Rigour**: The concrete-toned cards and clean dashed borders reflect my daily work as a Senior ML Engineer in Cybersecurity. Deploying robust [[Intro to MLOps|MLOps]] pipelines and securing AI models requires structural integrity, clean interfaces, and material honesty.
 *   **Refuge from Noise**: The **Japandi minimalism** provides a quiet cognitive refuge. Filtering out digital clutter allows me to focus on complex [[AI Safety]] problems and synthesize deep research papers.
 
 *(Note: A custom Hokusai-inspired wave logo was developed and remains archived in my static asset files for the future, but the header is currently kept text-only for clean, unpretentious wabi-sabi simplicity).*

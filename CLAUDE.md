@@ -49,6 +49,9 @@ The vault covers:
 ├── Study/                  # Study artefacts: flashcards, scenarios, exam prep
 │   └── OSCP/               # OSCP-specific flashcards and practice scenarios
 ├── Inbox/                  # Raw ideas, links, unprocessed thoughts — triage into proper notes
+├── Coffee/                 # Espresso theory, recipes, logs
+├── Design & Architecture/  # Interior design, architecture fundamentals, taste playbook
+├── Training/               # Gym, mobility, swimming, logs
 ├── Miscellaneous/          # Interviews (including DSA), Switzerland, other
 ├── Templates/              # Note templates (#note, #quicknote, #paper)
 └── Attachments/            # Images and other media
