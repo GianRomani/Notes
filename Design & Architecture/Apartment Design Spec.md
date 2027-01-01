@@ -10,6 +10,7 @@ Actionable dual-track design specification translating [[Personal Taste Profile]
 - **Color restraint:** 65–70% calm oak/stone/warm off-white base, 20–25% sea-blue/sage ceramics and greenery, and strictly **1–2 intentional accent pops per room** (amber glass lamp, framed art, or graphic textile).
 - **Storage ratio:** **80% closed/hidden storage** to keep surfaces calm, **20% curated open display** (books, handmade ceramics, coffee mugs, 1–2 focal objects).
 - **Lighting floor:** Layered 2200K–2700K warm light (3000K max in kitchen/bath), **CRI 90+**, dimmable or warm-dim scenes, never relying on a single overhead fixture (see [[Layered Lighting & Color Temperature]]).
+- **Furniture silhouette mix:** **Low-slung modular** woven-fabric sofa (1970s Italian lounge comfort), **rectilinear** oak tables/desks/storage (Japanese/Bauhaus calm), and **organic curved** Mid-Century accent chairs/lamps to soften straight lines.
 - **Biophilic rule (*shakkei*):** Keep window sightlines unobstructed, use 1–2 tall architectural plants instead of many small pots, and echo water via glazed ceramics and fluted/rippled glass.
 
 ## Budget & Value Philosophy (Daily-Ritual ROI)
@@ -24,7 +25,7 @@ Spending follows **daily-use and ritual value**, not luxury branding:
 
 ### 1. Living Room & Lighting Atmosphere
 - **Practical:** Comfortable lounging, clear 75–90 cm walkways, cable/clutter hidden in closed media console, acoustic softening.
-- **Stylistic:** Warm textured **woven fabric/linen sofa** (low-to-mid visual weight), oak coffee table ($\approx \frac{2}{3}$ sofa length) with walnut tray, 3–4 low/mid-height amber lamps (globe, paper lantern, glass-block accent), 1 tall floor plant, and 1–2 art/textile pops.
+- **Stylistic:** Low-slung modular **woven fabric/linen sofa** paired with a rectilinear oak coffee table ($\approx \frac{2}{3}$ sofa length, walnut tray) and an organic-curved Mid-Century accent chair, 3–4 low/mid-height amber lamps (globe, paper lantern, glass-block accent), 1 tall floor plant, and 1–2 art/textile pops.
 - **Rental now:** Portable lamps + dimmable CRI 90+ bulbs, sensible natural-fiber rug anchoring sofa front legs, sheer linen curtains hung high & wide.
 - **Future home:** Exposed concrete/brick or warm plaster shell, generous daylight windows, built-in oak bookshelf wall.
 

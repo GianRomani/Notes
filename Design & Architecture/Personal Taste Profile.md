@@ -21,15 +21,23 @@ graph TD
 - **Honest materials:** Drawn to exposed concrete beams, raw brick, plaster/cocciopesto, steel-framed windows, skylights, and loft/mezzanine volumes rather than featureless drywall boxes.
 - **Windows & borrowed scenery (*shakkei*):** Large openings that frame outdoor views and pull daylight deep into the apartment. Sightlines should terminate on sky, trees, or courtyard greenery whenever possible (see [[Focal Points, Sightlines & Flow]]).
 - **Greenery (indoor & outdoor):** Plants are structural, not afterthoughts -> tall leafy floor plants, trailing vines near windows/beams, and balconies/courtyards treated as green extensions of the living space.
-- **Water:** Strong pull toward water views (sea/lake horizons, e.g., Jeju *Slowboat Atelier*) and subtle aquatic material echoes—glazed blue-green ceramics, wave-textured tiles, and light reflecting off glass or water.
+- **Water:** Strong pull toward water views (sea/lake horizons, e.g., Jeju *Slowboat Atelier*) and subtle aquatic material echoes: glazed blue-green ceramics, wave-textured tiles, and light reflecting off glass or water.
+
+## Furniture Silhouette Mix
+
+Combines three eras intentionally so the room feels neither rigid nor sloppy:
+
+- **Sofa (Low-Slung Modular / 1970s Italian):** Deep, relaxed, floor-hugging woven-fabric lounge seating as the soft horizontal anchor (in the spirit of *Camaleonda* or *Togo*).
+- **Tables, desks & storage (Rectilinear / Japanese & Bauhaus):** Crisp straight lines and exposed oak joinery that keep the architecture disciplined and calm.
+- **Accent chairs & lamps (Organic Curves / Mid-Century):** Curved timber armrests, tapered legs, and rounded glass/ceramic forms that soften the rectilinear geometry.
 
 ## Material & Color Palette
 
-Calm, grounded base with disciplined restraint—**not** full-room color blocking (see [[Materials, Texture & Contrast]]):
+Calm, grounded base with disciplined restraint (**not** full-room color blocking; see [[Materials, Texture & Contrast]]):
 
 - **Base (~65–70%):** Medium-to-rich warm woods (oak, teak, walnut cabinetry and shelving), warm off-white plaster, raw concrete or honed stone.
 - **Secondary (~20–25%):** Sea-blue, sage, and zellige ceramic tones (echoing the Sicily Cyan palette in [[Japandi-Industrial Design System]]), plus cognac/caramel leather and handmade stoneware.
-- **Accents (~5–10%):** Strictly **1–2 intentional pops per room**—a warm amber/orange glass lamp, one bold framed artwork, a graphic throw, or a distinctive ceramic piece.
+- **Accents (~5–10%):** Strictly **1–2 intentional pops per room**: a warm amber/orange glass lamp, one bold framed artwork, a graphic throw, or a distinctive ceramic piece.
 
 ## Lighting Signature
 
