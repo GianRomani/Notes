@@ -27,6 +27,13 @@ When furnishing a room without clashing finishes:
 2. **Add 2–3 soft textures** (wool rug, linen curtains, woven throw) to warm up acoustics and comfort.
 3. **Introduce 1–2 cool/hard accents** (brushed stainless steel, matte black metal, stone plinth) to keep the palette crisp rather than overly rustic.
 
+## Deep-Dive Material Guides
+
+- [[Stone & Plaster Finishes]] (honed travertine, limewash, cocciopesto)
+- [[Ceramics & Glass]] (zellige, stoneware, terracotta, fluted glass, glass block)
+- [[Woods, Metals & Patina]] (oak vs. walnut, solid vs. veneer, joinery, brass, steel)
+- [[Textiles & Leather]] (woven linen, bouclé, flatweave, waffle linen, veg-tanned leather)
+
 ## References
 1. [MaterialDistrict — Architecture & Interior Materials](https://materialdistrict.com/)
 2. [Dezeen — Materials](https://www.dezeen.com/tag/materials/)

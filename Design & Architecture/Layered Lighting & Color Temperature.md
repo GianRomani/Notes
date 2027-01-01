@@ -10,7 +10,7 @@ Lighting is the single highest-leverage upgrade in an apartment. Relying on a si
 - **Ambient (base glow):** Soft, indirect illumination that replaces daylight and makes the room navigable (dimmed ceiling fixtures, upward-bouncing floor lamps, paper lanterns, cove lighting).
 - **Task (functional):** Focused, shadow-free light aimed at specific activities (reading lamp beside a chair, desk lamp, under-cabinet kitchen strips, mirror-flanking bathroom lights).
 - **Accent (depth & mood):** Directional light that creates shadows and highlights focal points (picture lights, bookshelf LEDs, wall-grazing spots on textured plaster or brick).
-- **Decorative (optional 4th):** Sculptural pendants or iconic lamps (e.g., Akari, Louis Poulsen PH5, Flos Snoopy) that act as visual objects even when switched off.
+- **Decorative (optional 4th):** Sculptural pendants or iconic lamps (e.g., Akari, Louis Poulsen PH5, Flos Snoopy; see [[Iconic Lighting Classics]]) that act as visual objects even when switched off.
 
 ## Color Temperature (Kelvin)
 
