@@ -56,9 +56,13 @@ Balances architectural aspiration with achievable, high-leverage apartment upgra
 Core invariants, value philosophy, and room-by-room criteria are translated into an actionable blueprint in [[Apartment Design Spec]]. Together, these two notes serve as a structured preference ontology (materials, proportions, lighting, and anti-patterns) for evaluating spaces, furniture, and design references.
 
 ## References
-1. [Rhythm Architects (Osaka)](https://www.instagram.com/rhythm.architects.jp/)
-2. [Kiro Studio (Singapore)](https://www.instagram.com/kirostudio.co/)
-3. [Spazi Belli (Italy)](https://www.instagram.com/spazibelli/)
+1. [RhytHm Architects — Osaka ("kitchen like furniture")](https://rhythm-archi.com/)
+2. [RhytHm Architects (Instagram)](https://www.instagram.com/rhythm.architects.jp/)
+3. [Kiro Studio — Nagori, Singapore (Instagram)](https://www.instagram.com/kirostudio.co/)
+4. [Slowboat Atelier — Jeju concrete & ocean view (Instagram)](https://www.instagram.com/slowboat_atelier/)
+5. [GMGA Architetti — Casa Terme, Rome](https://www.gmga.it/)
+6. [Spazi Belli — Italian architecture tours (Instagram)](https://www.instagram.com/spazibelli/)
+7. [Your Brick Loft — Toronto brick & warm light (Instagram)](https://www.instagram.com/yourbrickloft/)
 
 #### Tags
 #interior_design #architecture #taste_profile #biophilic_design #lighting
