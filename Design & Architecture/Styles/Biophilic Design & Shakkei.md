@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 **Biophilic design** integrates natural light, greenery, water, and organic materials into architecture to lower visual stress and connect interiors with the outdoors. **Shakkei** (借景, Japanese for *borrowed scenery*) is the compositional technique of framing outdoor views (trees, sky, water, mountains) through windows so the exterior becomes part of the interior room. Part of [[Interior Design & Architecture Fundamentals]].
 
+![[style_biophilic_shakkei.jpg]]
+
 ## Core Principles
 
 - **Windows as living frames (*shakkei*):** Protect window sightlines instead of choking them with heavy curtains or bulky furniture. Hang sheer linen curtains high and wide so 100% of the glass stays open when drawn back (see [[Focal Points, Sightlines & Flow]]).
@@ -12,6 +14,7 @@ Created: 2027-01-01 18:52
 
 ## Resources
 1. [ArchDaily: Biophilic Design](https://www.archdaily.com/tag/biophilic-design)
+2. [Wikipedia: Borrowed Scenery (Shakkei)](https://en.wikipedia.org/wiki/Borrowed_scenery)
 
 #### Tags
 #interior_design #architecture #biophilic_design #shakkei #styles

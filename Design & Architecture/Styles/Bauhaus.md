@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 **Bauhaus** (1919–1933, founded by Walter Gropius in Germany) is the foundational modernist design school built around the principle **form follows function**. It stripped away decorative excess in favor of clean geometry, industrial materials, and honest structure. Part of [[Interior Design & Architecture Fundamentals]].
 
+![[style_bauhaus.jpg]]
+
 ## Core Characteristics
 
 - **Rectilinear geometry:** Crisp straight lines, grids, right angles, and modular proportions without ornamental molding or carvings.

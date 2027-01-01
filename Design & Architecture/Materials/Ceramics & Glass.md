@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 Ceramics and textured glass introduce subtle reflectivity and handcraft into a matte wood-and-plaster room, often acting as an interior echo of water (see [[Biophilic Design & Shakkei]]). Part of [[Materials, Texture & Contrast]].
 
+![[materials_ceramics_glass.jpg]]
+
 ## Key Materials
 
 - **Zellige tiles:** Hand-cut, hand-glazed Moroccan clay tiles fired in traditional kilns. Every tile has slight variations in thickness, tone, and surface undulation -> reflects light like rippling water rather than looking flat and uniform.

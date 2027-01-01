@@ -14,6 +14,7 @@ Created: 2027-01-01 18:52
 
 ## Resources
 1. [B&B Italia: Camaleonda by Mario Bellini](https://www.bebitalia.com/)
+2. [Ligne Roset: Togo by Michel Ducaroy](https://www.ligne-roset.com/)
 
 #### Tags
 #interior_design #architecture #modular_sofa #italian_design #styles

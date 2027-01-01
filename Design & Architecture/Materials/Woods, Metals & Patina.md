@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 Wood species, construction methods, and metal finishes control both visual warmth and how furniture ages over years of daily use. Part of [[Materials, Texture & Contrast]].
 
+![[materials_woods_metals.jpg]]
+
 ## Wood Terms
 
 - **Oak vs. Walnut:** **Natural/medium oak** is bright, calm, and open-grained (great for large tables, desks, and shelving without darkening a room). **Walnut** is deeper chocolate-brown and visually heavier -> ideal for smaller accents (trays, mug racks, side objects) or grounding a light room.

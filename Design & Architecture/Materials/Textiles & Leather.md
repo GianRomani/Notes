@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 Textiles and natural leather soften the hard surfaces of an apartment (wood floors, plaster walls, stone tables), improving both tactile comfort and room acoustics. Part of [[Materials, Texture & Contrast]].
 
+![[materials_textiles_leather.jpg]]
+
 ## Key Textiles & Leather
 
 - **Woven linen:** Breathable flax fabric with visible irregular slub texture. Works across sheer curtains (diffuses daylight softly), sofa upholstery (relaxed, breathable), and washed bedding.

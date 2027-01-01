@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 **Warm Industrial** keeps the raw structural honesty of converted lofts and warehouses (exposed concrete, raw brick, steel-framed glazing) while softening the chill with warm woods, textiles, greenery, and amber lighting. Part of [[Interior Design & Architecture Fundamentals]].
 
+![[style_warm_industrial.jpg]]
+
 ## Core Characteristics
 
 - **Raw shell:** Exposed concrete beams/columns, unplastered brick, [[Architectural Elements & Spatial Terms|Crittall windows]], high ceilings, and visible ductwork or steel structure.

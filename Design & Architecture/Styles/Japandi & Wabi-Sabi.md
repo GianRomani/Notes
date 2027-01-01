@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 **Japandi** fuses Japanese functional minimalism with Scandinavian warmth (*hygge*), creating calm, uncluttered spaces anchored by natural materials and craftsmanship. It draws heavily on **Wabi-Sabi**, the Japanese aesthetic that finds beauty in imperfection, asymmetry, and natural aging. Part of [[Interior Design & Architecture Fundamentals]].
 
+![[style_japandi_wabisabi.jpg]]
+
 ## Core Characteristics
 
 - **Palette:** Muted, earthy neutrals (warm off-white, sand, pale oak, charcoal, muted sage) with very low visual noise.
@@ -14,6 +16,7 @@ Created: 2027-01-01 18:52
 
 ## Resources
 1. [ArchDaily: Japanese Residential Architecture](https://www.archdaily.com/country/japan)
+2. [Wikipedia: Wabi-Sabi](https://en.wikipedia.org/wiki/Wabi-sabi)
 
 #### Tags
 #interior_design #architecture #japandi #wabi_sabi #styles

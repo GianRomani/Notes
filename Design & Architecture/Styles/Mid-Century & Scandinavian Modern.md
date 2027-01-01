@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 **Mid-Century Modern (MCM)** and **Scandinavian / Danish Modern** emerged roughly between 1945 and 1969, prioritizing honest craftsmanship, ergonomic comfort, and sculptural wooden forms over heavy historic ornament. They remain the gold standard for warm, livable apartment furniture. Part of [[Interior Design & Architecture Fundamentals]].
 
+![[style_midcentury_scandi.jpg]]
+
 ## Core Characteristics
 
 - **Silhouettes:** **Organic curves** (gently sculpted wooden armrests, curved chair backs, pebble-shaped tables) balanced by slim **tapered legs** that keep [[Visual Weight & Balance|visual weight]] light.
@@ -14,6 +16,8 @@ Created: 2027-01-01 18:52
 
 ## Resources
 1. [Vitra Design Museum: Collection](https://www.design-museum.de/en/collection.html)
+2. [Carl Hansen & Søn: Hans J. Wegner](https://www.carlhansen.com/en/en/design/designers/hans-j-wegner)
+3. [Wikipedia: Mid-Century Modern](https://en.wikipedia.org/wiki/Mid-century_modern)
 
 #### Tags
 #interior_design #architecture #mid_century_modern #scandinavian #styles

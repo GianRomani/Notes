@@ -3,6 +3,8 @@ Created: 2027-01-01 18:52
 
 Natural stone and mineral plaster finishes anchor a room with matte, tactile calm and subtle surface variation. They absorb glare and pair cleanly with warm wood and [[Layered Lighting & Color Temperature|2200K–2700K warm lighting]]. Part of [[Materials, Texture & Contrast]].
 
+![[materials_stone_plaster.jpg]]
+
 ## Key Finishes
 
 - **Travertine:** A porous, banded limestone formed around mineral springs, ranging from warm cream to sandy beige. Naturally matte and earthy without marble's formal veining.
