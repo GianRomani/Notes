@@ -209,6 +209,7 @@ The vault follows a hub-and-spoke model:
 
 - **Hub notes** (`#note`) are comprehensive topic overviews that smaller notes link to
 - **Spoke notes** (`#quicknote`) link UP to their parent concepts
+- **No-orphan-jargon & atomic split rule:** Never introduce specialized domain terms, styles, or named references without either explaining them concisely inline or `[[wikilink]]`ing them to an atomic note. If a note introduces 3+ reusable distinct concepts, split them into atomic spoke notes under a topic subfolder (e.g., `Styles/`, `Materials/`, `Theory/`) linked from the hub
 - When creating a new note, always check for existing related notes and add `[[wikilinks]]` in both directions
 - After creating a note, update 2-3 existing notes to link back to the new one
 
@@ -253,6 +254,7 @@ Inline citations use numbered links within prose: `[1](URL)`, `[2](URL)`.
 - [ ] Opening paragraph introduces the topic without a heading
 - [ ] Key terms are **bolded** on first use
 - [ ] Related concepts are `[[wikilinked]]`
+- [ ] No unexplained domain jargon (every specialized term is either defined inline or `[[wikilink]]`ed to an atomic concept note)
 - [ ] Mermaid diagrams used for flows and architectures (no ASCII art)
 - [ ] No code snippets unless strictly necessary
 - [ ] References section with numbered external links
