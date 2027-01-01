@@ -31,7 +31,7 @@ Before buying a piece of furniture, lamp, or object, run a quick four-point chec
 - **Material echo:** Does its material either repeat an existing finish (rhythm) or introduce a missing contrast (e.g., brushed metal or stone against warm wood)?
 - **Lighting impact:** Will it add a warm light layer (~2700K) or sit nicely under existing accent/task light?
 
-**Note:** For personal aesthetic direction applied to this vault's visual identity, see [[Japandi-Industrial Design System]].
+**Note:** For personal aesthetic direction applied to this vault's visual identity, see [[Japandi-Industrial Design System]]. For the calibrated home/apartment aesthetic profile, see [[Personal Taste Profile]], and for the room-by-room actionable blueprint, see [[Apartment Design Spec]].
 
 ## References
 1. [ArchDaily — Interior Architecture](https://www.archdaily.com/search/projects/categories/interiors)

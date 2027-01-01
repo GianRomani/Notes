@@ -1,0 +1,66 @@
+Created: 2027-01-01 15:18
+#note
+
+Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The core direction is **Warm Industrial × Japanese/Korean Craft × Mid-Century Soul**: an honest, calm wood-and-stone base brought to life by natural daylight, greenery, water references, warm sculptural lighting, and 1–2 intentional accent pops. Part of [[Interior Design & Architecture Fundamentals]].
+
+## Core Aesthetic Formula
+
+```mermaid
+graph TD
+    A[Personal Aesthetic] --> B[Honest Architectural Bones]
+    A --> C[Biophilic Views: Green, Light & Water]
+    A --> D[Warm Wood & Craft Counterweight]
+    A --> E[Amber Sculptural Lighting]
+    A --> F[Calm Base + 1-2 Intentional Pops]
+```
+
+## Architectural Shell & Biophilic Connection
+
+- **Honest materials:** Drawn to exposed concrete beams, raw brick, plaster/cocciopesto, steel-framed windows, skylights, and loft/mezzanine volumes rather than featureless drywall boxes.
+- **Windows & borrowed scenery (*shakkei*):** Large openings that frame outdoor views and pull daylight deep into the apartment. Sightlines should terminate on sky, trees, or courtyard greenery whenever possible (see [[Focal Points, Sightlines & Flow]]).
+- **Greenery (indoor & outdoor):** Plants are structural, not afterthoughts -> tall leafy floor plants, trailing vines near windows/beams, and balconies/courtyards treated as green extensions of the living space.
+- **Water:** Strong pull toward water views (sea/lake horizons, e.g., Jeju *Slowboat Atelier*) and subtle aquatic material echoes—glazed blue-green ceramics, wave-textured tiles, and light reflecting off glass or water.
+
+## Material & Color Palette
+
+Calm, grounded base with disciplined restraint—**not** full-room color blocking (see [[Materials, Texture & Contrast]]):
+
+- **Base (~65–70%):** Medium-to-rich warm woods (oak, teak, walnut cabinetry and shelving), warm off-white plaster, raw concrete or honed stone.
+- **Secondary (~20–25%):** Sea-blue, sage, and zellige ceramic tones (echoing the Sicily Cyan palette in [[Japandi-Industrial Design System]]), plus cognac/caramel leather and handmade stoneware.
+- **Accents (~5–10%):** Strictly **1–2 intentional pops per room**—a warm amber/orange glass lamp, one bold framed artwork, a graphic throw, or a distinctive ceramic piece.
+
+## Lighting Signature
+
+Lighting is the primary mood driver (see [[Layered Lighting & Color Temperature]]):
+
+- **Temperature:** 2200K–2700K warm amber glow at dusk; avoid relying on single overhead fixtures.
+- **Form language:** Diffused globes, mushrooms, paper lanterns (Akari/Noguchi-style), glowing glass blocks, and playful sculptural desk/shelf lamps (e.g., Louis Poulsen portable globe, IKEA Fado/Varmblixt).
+- **Desk & daily zones:** Clean task illumination (monitor light bar) paired with symmetrical warm low-glare side lamps.
+
+## Practical & Maker DNA
+
+Balances architectural aspiration with achievable, high-leverage apartment upgrades:
+
+- **Material-contrast IKEA hacks:** Upgrading utilitarian frames with natural wood or warm light (e.g., `HYLLIS` steel + birch ply, `EKET` rolling crate, `FADO` lamp).
+- **Tactile craft & utility:** Handmade ceramics, dedicated wooden coffee-mug display shelving, smart space-saving layouts, and ergonomic details (e.g., shower controls opposite the showerhead).
+
+## Anti-Patterns (Avoid)
+
+- Sterile all-white or cold-grey minimalism with no material contrast.
+- Ornate classical or glossy luxury-hotel glam (heavy gold trim, mirrored surfaces).
+- Cold 4000K+ overhead lighting in living/sleeping zones.
+- Heavy all-over color blocking (admired in editorial tours, too noisy for daily living).
+
+## Open Spec Gaps (To Define Next)
+
+Core invariants, budget philosophy, and all six room zones are now captured in [[Apartment Design Spec]]. Remaining open item:
+
+- **Current apartment audit:** Map existing floors, window orientation, views, and furniture inventory from the upcoming apartment walkthrough video.
+
+## References
+1. [Rhythm Architects (Osaka)](https://www.instagram.com/rhythm.architects.jp/)
+2. [Kiro Studio (Singapore)](https://www.instagram.com/kirostudio.co/)
+3. [Spazi Belli (Italy)](https://www.instagram.com/spazibelli/)
+
+#### Tags
+#interior_design #architecture #taste_profile #biophilic_design #lighting
