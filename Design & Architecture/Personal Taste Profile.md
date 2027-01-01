@@ -3,6 +3,8 @@ Created: 2027-01-01 15:18
 
 Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The core direction is **Warm Industrial × Japanese/Korean Craft × Mid-Century Soul**: an honest, calm wood-and-stone base brought to life by natural daylight, greenery, water references, warm sculptural lighting, and 1–2 intentional accent pops. Part of [[Interior Design & Architecture Fundamentals]].
 
+![[personal_taste_palette.jpg]]
+
 ## Core Aesthetic Formula
 
 ```mermaid
