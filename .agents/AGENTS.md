@@ -6,6 +6,7 @@ These rules apply to this workspace and project.
 
 - **Mandatory Skill Check:** Before creating, editing, or rewriting any Obsidian vault note, always read and follow the `obsidian-notes` skill (`.skills/skills/obsidian-notes/obsidian-notes/SKILL.md`).
 - **Voice & Style:** Write direct, concise working notes like an ML engineer explaining a topic at a whiteboard—no filler, no stiff essay phrasing, no repetitive "not X, but Y" AI cadence.
+- **Atomic Notes & No-Orphan-Jargon:** Follow hub-and-spoke granularity. Every domain-specific term, style, or named reference introduced in a note must either be defined briefly inline or `[[wikilink]]`ed to an atomic concept note. When a topic introduces 3+ reusable named concepts (e.g., styles, material families, patterns), create dedicated atomic spoke notes under a topic subfolder rather than bundling them into one monolith.
 
 ## ☕ Coffee Logging Workflow
 

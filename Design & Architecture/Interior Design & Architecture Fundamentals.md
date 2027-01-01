@@ -22,6 +22,12 @@ graph TD
 - **Tactile richness:** [[Materials, Texture & Contrast]] mixes warm/cool, matte/glossy, and rough/smooth surfaces so minimal spaces feel intentional instead of sterile.
 - **Navigation and hierarchy:** [[Focal Points, Sightlines & Flow]] anchors the eye when entering a room and defines functional zones without cluttering walkways.
 
+## Styles, Materials & Terminology
+
+- **Styles & movements:** [[Japandi & Wabi-Sabi]], [[Mid-Century & Scandinavian Modern]], [[Bauhaus]], [[Warm Industrial]], [[1970s Italian Modular Lounge]], and [[Biophilic Design & Shakkei]].
+- **Materials & finishes:** [[Stone & Plaster Finishes]], [[Ceramics & Glass]], [[Woods, Metals & Patina]], and [[Textiles & Leather]].
+- **Objects & vocabulary:** [[Iconic Lighting Classics]] and [[Architectural Elements & Spatial Terms]].
+
 ## Practical Apartment Buying Filter
 
 Before buying a piece of furniture, lamp, or object, run a quick four-point check:

@@ -1,7 +1,7 @@
 Created: 2027-01-01 15:18
 #note
 
-Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The hierarchy is **Japanese / Japandi architecture** (calm wood-and-stone shell, daylight, greenery, water) paired with **Mid-Century / Scandinavian furniture** and selective cross-style details, such as a low-slung modular sofa that can act as a controlled color accent. Part of [[Interior Design & Architecture Fundamentals]].
+Personal design and architecture taste profile distilled from visual calibration against a 100+ post *House ideas* collection. The hierarchy is **[[Japandi & Wabi-Sabi|Japanese / Japandi]] architecture** (calm wood-and-stone shell, daylight, greenery, water; see [[Biophilic Design & Shakkei]]) paired with **[[Mid-Century & Scandinavian Modern|Mid-Century / Scandinavian]] furniture** and selective cross-style details, such as a [[1970s Italian Modular Lounge|low-slung modular sofa]] that can act as a controlled color accent. Part of [[Interior Design & Architecture Fundamentals]].
 
 ![[personal_taste_palette.jpg]]
 

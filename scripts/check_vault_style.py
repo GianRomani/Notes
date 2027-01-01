@@ -33,9 +33,15 @@ EXCLUDED_DIRS = {
 CREATED_RE = re.compile(r"^Created:\s+\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?\s*$")
 NOTE_TYPE_TAGS = {"#note", "#quicknote", "#paper"}
 H1_RE = re.compile(r"^#\s+.+")
+H3_RE = re.compile(r"^###\s+.+")
 CALLOUT_RE = re.compile(r"^>\s*\[![A-Z]+\]")
 FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
 TAG_TOKEN_RE = re.compile(r"^#[a-z0-9_/-]+$")
+WIKILINK_RE = re.compile(r"(?<!!)\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
+BOLD_TERM_RE = re.compile(r"\*\*([^*]{4,60}?)\*\*")
+
+MAX_ATOMIC_LINES = 100
+MAX_ATOMIC_H3 = 5
 
 # Common LLM-essay filler phrases flagged as non-blocking warnings.
 AI_SLOP_PATTERNS = (
@@ -105,7 +111,9 @@ def collect_changed_markdown_files(root: Path, base_ref: str) -> list[Path]:
     return sorted(files)
 
 
-def lint_note(root: Path, path: Path) -> list[StyleIssue]:
+def lint_note(
+    root: Path, path: Path, known_stems: dict[str, str] | None = None
+) -> list[StyleIssue]:
     """Run deterministic structural checks and soft style warnings on one note."""
     rel_str = path.relative_to(root).as_posix()
     raw = path.read_text(encoding="utf-8", errors="ignore")
@@ -254,6 +262,63 @@ def lint_note(root: Path, path: Path) -> list[StyleIssue]:
                 )
             )
 
+    # 10. Soft warning: hub-and-spoke connectivity (no internal wikilinks)
+    wikilinks = {m.group(1).strip().lower() for m in WIKILINK_RE.finditer(body_no_code)}
+    rel_parts = path.relative_to(root).parts
+    is_log_or_inbox = top_folder == "Inbox" or "Logs" in rel_parts
+    if not is_log_or_inbox and not wikilinks:
+        issues.append(
+            StyleIssue(
+                rel_str,
+                "warning",
+                "no-wikilinks",
+                "Note has no internal [[wikilinks]]; link up to a parent hub or related concepts",
+            )
+        )
+
+    # 11. Soft warning: bold term matches an existing vault note but is not wikilinked
+    if known_stems:
+        self_stem = path.stem.lower()
+        flagged_terms: set[str] = set()
+        for match in BOLD_TERM_RE.finditer(body_no_code):
+            raw_term = match.group(1).strip().rstrip(":").strip()
+            term_key = raw_term.lower()
+            if (
+                term_key in known_stems
+                and term_key != self_stem
+                and term_key not in wikilinks
+                and term_key not in flagged_terms
+                and "[[" not in raw_term
+            ):
+                flagged_terms.add(term_key)
+                target = known_stems[term_key]
+                issues.append(
+                    StyleIssue(
+                        rel_str,
+                        "warning",
+                        "unlinked-existing-concept",
+                        f"Bold term '**{raw_term}**' matches existing note [[{target}]] but is not wikilinked",
+                    )
+                )
+
+    # 12. Soft warning: oversized multi-section note (atomic split candidate)
+    h3_count = sum(1 for ln in body_lines if H3_RE.match(ln))
+    is_exempt_length = "#paper" in note_types or "Dashboard" in path.stem
+    if (
+        not is_exempt_length
+        and len(body_lines) > MAX_ATOMIC_LINES
+        and h3_count >= MAX_ATOMIC_H3
+    ):
+        issues.append(
+            StyleIssue(
+                rel_str,
+                "warning",
+                "atomic-split-candidate",
+                f"Long multi-section note ({len(body_lines)} lines, {h3_count} H3 headings); "
+                "consider splitting into atomic spoke notes",
+            )
+        )
+
     return issues
 
 
@@ -322,9 +387,11 @@ def main(argv: list[str]) -> int:
         print("No markdown notes to lint.")
         return 0
 
+    known_stems = {p.stem.lower(): p.stem for p in collect_all_markdown_files(root)}
+
     all_issues: list[StyleIssue] = []
     for path in files:
-        all_issues.extend(lint_note(root, path))
+        all_issues.extend(lint_note(root, path, known_stems))
 
     write_summary(len(files), all_issues)
     return 1 if any(i.severity == "error" for i in all_issues) else 0
